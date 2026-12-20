@@ -3624,10 +3624,49 @@ notify pgrst, 'reload schema';`;
       return Boolean(navigator.share && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || ""));
     }
 
+    const SHARE_PREVIEW_EPOCH = "v3";
+    function buildShareVersionToken(parts) {
+      const raw = [SHARE_PREVIEW_EPOCH, ...(parts || [])].map(v => String(v ?? "")).join("|");
+      let h = 2166136261;
+      for (let i = 0; i < raw.length; i++) {
+        h ^= raw.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(36).slice(0, 6);
+    }
+
+    function getListingShareVersion(prod) {
+      if (!prod) return "3";
+      const firstPhoto = Array.isArray(prod.photos) && prod.photos[0] ? prod.photos[0] : "";
+      return buildShareVersionToken([
+        prod.title,
+        prod.price,
+        prod.discountPercent,
+        prod.priceLabel,
+        prod.donationType,
+        prod.goalAmount,
+        prod.neighborhood,
+        prod.category,
+        firstPhoto
+      ]);
+    }
+
+    function getProfileShareVersion(prof) {
+      if (!prof) return "3";
+      return buildShareVersionToken([
+        prof.name,
+        prof.headline,
+        prof.neighborhood,
+        prof.avatar_url,
+        prof.cover_url
+      ]);
+    }
+
     async function shareProductLink(codigo) {
       const base = window.location.origin + window.location.pathname;
-      const url = `${base}?item=${encodeURIComponent(codigo)}`;
       const prod = products.find(p => p.codigo === codigo);
+      const ver = getListingShareVersion(prod);
+      const url = `${base}?item=${encodeURIComponent(codigo)}&v=${encodeURIComponent(ver)}`;
       const summary = prod ? formatListingShareSummary(prod) : "Veja este anúncio";
       const title = prod ? `${prod.title} | ${storeConfig.siteTitle || "Mural"}` : (storeConfig.siteTitle || "Mural");
       if (isMobileShareDevice()) {
@@ -3638,14 +3677,14 @@ notify pgrst, 'reload schema';`;
           if (e && e.name === "AbortError") return;
         }
       }
-      copyTextFallback(`${summary}
-${url}`);
+      copyTextFallback(`${summary}\n${url}`);
       showToast("🔗 Link e resumo copiados — cole no WhatsApp!", "success");
     }
     async function shareSellerLink(slug) {
       const base = window.location.origin + window.location.pathname;
-      const url = `${base}?vendedor=${encodeURIComponent(slug)}`;
       const prof = profiles.find(u => u.slug === slug);
+      const ver = getProfileShareVersion(prof);
+      const url = `${base}?vendedor=${encodeURIComponent(slug)}&v=${encodeURIComponent(ver)}`;
       const title = prof ? `${prof.name} | ${storeConfig.siteTitle || "Mural"}` : (storeConfig.siteTitle || "Mural");
       const text = prof ? `Confira o perfil de *${prof.name}* no ${storeConfig.siteTitle || "portal"}:` : "Confira este perfil:";
       if (isMobileShareDevice()) {
@@ -3656,8 +3695,7 @@ ${url}`);
           if (e && e.name === "AbortError") return;
         }
       }
-      copyTextFallback(`${text}
-${url}`);
+      copyTextFallback(`${text}\n${url}`);
       showToast("🔗 Link do perfil copiado — cole no WhatsApp!", "success");
     }
     function copyPixKey(pix) { copyTextFallback(pix); showToast("💚 Chave Pix copiada!", "success"); }
