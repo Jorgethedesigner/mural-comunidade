@@ -302,10 +302,50 @@
     }
     .btn-guide:hover { color: var(--primary); border-color: var(--primary); background: var(--primary-soft); }
 
+    .category-tabs-wrap {
+      margin-top: 12px; display: flex; align-items: center; gap: 6px; position: relative;
+    }
     .category-tabs {
-      margin-top: 12px; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none;
+      margin-top: 12px; display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
+      scrollbar-width: none; scroll-behavior: smooth;
+    }
+    .category-tabs-wrap .category-tabs {
+      margin-top: 0; flex: 1; min-width: 0; padding: 2px 0 4px;
     }
     .category-tabs::-webkit-scrollbar { display: none; }
+    @media (min-width: 640px) {
+      .category-tabs-wrap .category-tabs {
+        scrollbar-width: thin; scrollbar-color: #b7d3c2 transparent; padding-bottom: 6px;
+      }
+      .category-tabs-wrap .category-tabs::-webkit-scrollbar { display: block; height: 5px; }
+      .category-tabs-wrap .category-tabs::-webkit-scrollbar-track { background: transparent; }
+      .category-tabs-wrap .category-tabs::-webkit-scrollbar-thumb { background: #b7d3c2; border-radius: 999px; }
+      .category-tabs-wrap .category-tabs::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+    }
+    .category-tabs-wrap.is-expanded {
+      align-items: flex-start; flex-wrap: wrap;
+    }
+    .category-tabs-wrap.is-expanded .category-tabs {
+      flex-wrap: wrap; overflow-x: visible; scrollbar-width: none; padding-bottom: 2px;
+    }
+    .category-tabs-wrap.is-expanded .category-tabs::-webkit-scrollbar { display: none; }
+    .cat-scroll-btn {
+      flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      font-size: 1.25rem; font-weight: 800; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-sm); transition: all 0.14s;
+    }
+    .cat-scroll-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .cat-expand-btn {
+      flex-shrink: 0; padding: 7px 11px; border-radius: var(--radius-md);
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--primary);
+      font-size: 0.77rem; font-weight: 800; white-space: nowrap; transition: all 0.14s;
+    }
+    .cat-expand-btn:hover { background: var(--primary-soft); border-color: var(--primary); }
+    @media (max-width: 639px) {
+      .cat-scroll-btn, .cat-expand-btn { display: none !important; }
+    }
     .cat-tab {
       flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px;
       border-radius: var(--radius-md); border: 1px solid var(--border); background: #fff;
@@ -1048,7 +1088,8 @@
 
 
     /* Refinamentos v2: sub-abas internas na aba Perfis + grade seccionada + dica no modal */
-    .profiles-grid.is-sectioned { display: block !important; }
+    .profiles-grid.is-sectioned:not(.hidden) { display: block; }
+    .profiles-grid.hidden { display: none !important; }
     .dir-subtabs {
       display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
       padding: 6px; border-radius: 14px; background: var(--surface-alt); border: 1px solid var(--border);
@@ -1344,6 +1385,163 @@
     }
     .loc-req-star { color: #be123c; font-weight: 800; }
 
+
+    .cart-disc-badge.is-off {
+      background: #f8fafc; color: #64748b; border-color: #e2e8f0; font-weight: 600;
+    }
+    .form-approval-alert {
+      margin: 0 0 13px; padding: 10px 13px; border-radius: 10px;
+      background: #fffbeb; border: 1px solid #fcd34d; color: #92400e;
+      font-size: 0.79rem; font-weight: 600; line-height: 1.45;
+    }
+    .profile-gallery-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    }
+    @media (min-width: 640px) { .profile-gallery-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 960px) { .profile-gallery-grid { grid-template-columns: repeat(4, 1fr); } }
+    .profile-gallery-item {
+      position: relative; aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border); background: #edf5ef; cursor: zoom-in;
+    }
+    .profile-gallery-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease;
+    }
+    .profile-gallery-item:hover img { transform: scale(1.04); }
+    .profile-gallery-preview {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    @media (min-width: 640px) { .profile-gallery-preview { grid-template-columns: repeat(6, 1fr); } }
+    .profile-gallery-more-overlay {
+      position: absolute; inset: 0; background: rgba(13, 35, 24, 0.58);
+      color: #fff; font-weight: 800; font-size: 1.05rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+
+    /* ==================== UPGRADES: NOTIFICAÇÕES, REDES, BOLINHA QTD, FUNDOS DE PERFIL, VAKINHA ==================== */
+    .btn-notif { position: relative; background: #fff; border-color: var(--border); padding: 9px 11px; }
+    .notif-pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px;
+      background: #e11d48; color: #fff; font-size: 0.7rem; font-weight: 800;
+    }
+    .notif-item {
+      display: flex; align-items: flex-start; gap: 11px; padding: 11px 13px;
+      border-radius: 12px; border: 1px solid var(--border); background: #fff;
+      cursor: pointer; transition: all 0.14s; margin-bottom: 8px;
+    }
+    .notif-item:hover { border-color: var(--primary); background: #f6faf7; }
+    .notif-item.is-unread { background: #f0fdf4; border-color: #86efac; }
+    .notif-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--primary);
+      flex-shrink: 0; margin-top: 6px;
+    }
+    .notif-dot.read { background: transparent; border: 1px solid #cbd5e1; }
+
+    /* Bolinha de quantidade opcional na foto (Desapego) */
+    .qty-bubble {
+      position: absolute; bottom: 8px; left: 8px; z-index: 6;
+      min-width: 30px; height: 30px; padding: 0 7px; border-radius: 999px;
+      background: rgba(13, 35, 24, 0.9); color: #fff;
+      border: 2px solid #fff; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 0.82rem; font-weight: 800; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .details-gallery .qty-bubble {
+      bottom: 12px; left: 12px; min-width: 36px; height: 36px; font-size: 0.95rem;
+    }
+
+    /* Seletor de fundos predefinidos de perfil */
+    .cover-preview-box { position: relative; }
+    .cover-preview-avatar-overlay {
+      position: absolute; left: 12px; bottom: 10px;
+      width: 44px; height: 44px; border-radius: 50%; overflow: hidden;
+      border: 3px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+      background: var(--primary); color: #fff; font-weight: 800; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cover-preview-avatar-overlay img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cover-presets-grid {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-top: 9px;
+    }
+    @media (max-width: 520px) { .cover-presets-grid { grid-template-columns: repeat(4, 1fr); } }
+    .cover-preset-btn {
+      height: 36px; border-radius: 8px; border: 2px solid transparent; padding: 0;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); transition: transform 0.12s, border-color 0.12s;
+      position: relative;
+    }
+    .cover-preset-btn:hover { transform: scale(1.05); }
+    .cover-preset-btn.active { border-color: #0d2318; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--primary); }
+
+    /* Redes sociais e bloco recolhível */
+    .extra-social-details {
+      margin-top: 8px; border: 1px dashed #b7d3c2; border-radius: 10px;
+      background: #f9fcfa; padding: 8px 11px;
+    }
+    .extra-social-details summary {
+      cursor: pointer; font-size: 0.78rem; font-weight: 800; color: var(--primary);
+      list-style: none; display: flex; align-items: center; justify-content: space-between;
+    }
+    .extra-social-details summary::-webkit-details-marker { display: none; }
+    .extra-social-details[open] summary { margin-bottom: 10px; }
+    .dir-social-links {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+    }
+    .dir-social-pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
+      border-radius: 999px; border: 1px solid var(--border); background: #f8fbf9;
+      color: var(--text-muted); font-size: 0.71rem; font-weight: 700; text-decoration: none;
+      transition: all 0.14s;
+    }
+    .dir-social-pill:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+    /* Botão silenciar perfil */
+    .btn-mute-chip {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 8px 10px; border-radius: var(--radius-md); border: 1px solid var(--border);
+      background: #fff; color: var(--text-muted); font-size: 0.79rem; font-weight: 700;
+      transition: all 0.14s;
+    }
+    .btn-mute-chip:hover { background: var(--surface-alt); color: var(--text); }
+    .btn-mute-chip.is-muted { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+
+    /* Barra de meta estilo Vakinha */
+    .vakinha-box {
+      width: 100%; background: #f0fdf4; border: 1px solid #bbf7d0;
+      border-radius: 12px; padding: 11px 12px; margin-bottom: 8px;
+    }
+    .vakinha-amounts {
+      display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px;
+      margin-bottom: 6px;
+    }
+    .vakinha-raised {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.18rem; font-weight: 800; color: #15803d; line-height: 1.1;
+    }
+    .vakinha-goal { font-size: 0.77rem; color: var(--text-muted); font-weight: 600; }
+    .vakinha-pct {
+      font-size: 0.72rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: #dcfce7; color: #166534; border: 1px solid #86efac;
+    }
+    .vakinha-pct.is-done { background: #15803d; color: #fff; border-color: #15803d; }
+    .vakinha-track {
+      width: 100%; height: 10px; border-radius: 999px; background: #dcfce7; overflow: hidden;
+    }
+    .vakinha-fill {
+      height: 100%; border-radius: 999px; background: linear-gradient(90deg, #16a34a, #059669);
+      transition: width 0.35s ease;
+    }
+    .vakinha-meta {
+      margin-top: 5px; font-size: 0.72rem; color: var(--text-soft); font-weight: 600;
+      display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .vakinha-supporter-row {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+      padding: 8px 0; border-bottom: 1px dashed #bbf7d0; font-size: 0.8rem;
+    }
+    .vakinha-supporter-row:last-child { border-bottom: none; padding-bottom: 0; }
+
   </style>
 </head>
 <body>
@@ -1425,6 +1623,10 @@
         <div class="header-buttons">
           <button type="button" id="auth-btn" class="btn-header btn-primary-hdr" onclick="openAuthModal()">👤 Entrar / Anunciar</button>
           <button type="button" id="my-account-btn" class="btn-header hidden" onclick="openAccountModal()"></button>
+          <button type="button" id="header-notif-btn" class="btn-header btn-notif" onclick="openNotificationsModal()" title="Notificações" aria-label="Notificações">
+            <span>🔔</span>
+            <span id="header-notif-count" class="notif-pill hidden">0</span>
+          </button>
           <button type="button" class="btn-header btn-favs" onclick="openFavoritesModal()" title="Ver itens salvos neste aparelho">
             <span>♡ Salvos</span>
             <span id="header-favs-count" class="fav-pill">0</span>
@@ -1527,7 +1729,12 @@
       </div>
 
       <!-- Subcategorias dinâmicas -->
-      <nav id="category-tabs" class="category-tabs" aria-label="Categorias"></nav>
+      <div id="category-tabs-wrap" class="category-tabs-wrap">
+        <button type="button" id="cat-scroll-left" class="cat-scroll-btn hidden" onclick="scrollCategoryTabs(-1)" aria-label="Categorias anteriores" title="Categorias anteriores">‹</button>
+        <nav id="category-tabs" class="category-tabs" aria-label="Categorias"></nav>
+        <button type="button" id="cat-scroll-right" class="cat-scroll-btn hidden" onclick="scrollCategoryTabs(1)" aria-label="Próximas categorias" title="Próximas categorias">›</button>
+        <button type="button" id="cat-expand-btn" class="cat-expand-btn hidden" onclick="toggleCategoryTabsExpand()" aria-expanded="false" title="Mostrar ou recolher todas as categorias">Ver todas ▾</button>
+      </div>
     </div>
   </header>
 
@@ -1542,7 +1749,7 @@
         <span>📍</span>
         <span><strong>Entrega:</strong> <span id="info-pickup-text">Retirada a combinar ou envio</span></span>
       </div>
-      <div class="info-strip-promo" id="info-promo-text">🛍️ Desconto na Sacola (Desapego): 5% OFF (2 itens) • 10% OFF (3+) em anúncios participantes</div>
+      <div class="info-strip-promo" id="info-promo-text">🛍️ Desconto na sacola (Desapego): apenas em anúncios que permitem desconto (5% em 2 • 10% em 3+)</div>
     </div>
   </section>
 
@@ -1675,6 +1882,11 @@
               <input type="text" id="auth-personal-neighborhood" class="input-control" placeholder="Ex.: Centro, Jardim dos Estados...">
               <p style="font-size:0.72rem; color:var(--text-soft); margin-top:4px;">Perfil Pessoal exibe apenas o bairro (sem rua, número nem mapa).</p>
             </div>
+            <div id="auth-pro-hours-wrap" class="form-group hidden">
+              <label for="auth-availability">Horário de funcionamento <span class="loc-req-star">*</span></label>
+              <input type="text" id="auth-availability" class="input-control" maxlength="100" placeholder="Ex.: Seg a Sex • 8h às 18h | Sáb • 8h às 12h">
+              <p style="font-size:0.72rem; color:var(--text-soft); margin-top:4px;">Obrigatório para perfis Profissionais / Empresas.</p>
+            </div>
             <div id="auth-pro-location-wrap" class="loc-box-form hidden">
               <div class="loc-box-head">
                 <strong>📍 Localização da Atividade / Loja</strong>
@@ -1717,8 +1929,38 @@
                 <div id="auth-loc-preview" class="loc-preview-note is-muted">Opcional: se preencher o endereço comercial, o link do Google Maps é criado automaticamente.</div>
               </div>
             </div>
+            <div id="auth-pro-social-wrap" class="loc-box-form hidden">
+              <div class="loc-box-head">
+                <strong>🌐 Site &amp; Redes da Empresa</strong>
+                <span>Opcional — estilo Google Empresas</span>
+              </div>
+              <div class="form-group" style="margin-bottom:9px;">
+                <label for="auth-instagram">Instagram (opcional)</label>
+                <input type="text" id="auth-instagram" class="input-control" placeholder="@suaempresa ou link do Instagram">
+              </div>
+              <div class="form-group" style="margin-bottom:6px;">
+                <label for="auth-website">Site / Portfólio (opcional)</label>
+                <input type="text" id="auth-website" class="input-control" placeholder="https://suaempresa.com.br">
+              </div>
+              <details class="extra-social-details">
+                <summary><span>➕ Mais redes e links (opcional)</span><span>▾</span></summary>
+                <div class="form-group" style="margin-bottom:8px;"><label for="auth-soc-google">Link no Google Empresas</label><input type="text" id="auth-soc-google" class="input-control" placeholder="https://g.page/... ou share.google/..."></div>
+                <div class="form-group" style="margin-bottom:8px;"><label for="auth-soc-catalog">Cardápio / Catálogo / Linktree</label><input type="text" id="auth-soc-catalog" class="input-control" placeholder="https://..."></div>
+                <div class="form-group" style="margin-bottom:8px;"><label for="auth-soc-facebook">Facebook</label><input type="text" id="auth-soc-facebook" class="input-control" placeholder="https://facebook.com/..."></div>
+                <div class="form-group" style="margin-bottom:8px;"><label for="auth-soc-tiktok">TikTok</label><input type="text" id="auth-soc-tiktok" class="input-control" placeholder="@suaempresa ou link"></div>
+                <div class="form-group" style="margin-bottom:8px;"><label for="auth-soc-youtube">YouTube</label><input type="text" id="auth-soc-youtube" class="input-control" placeholder="https://youtube.com/..."></div>
+                <div class="form-group" style="margin-bottom:8px;"><label for="auth-soc-linkedin">LinkedIn</label><input type="text" id="auth-soc-linkedin" class="input-control" placeholder="https://linkedin.com/..."></div>
+                <div class="form-group" style="margin-bottom:0;"><label for="auth-soc-email">E-mail comercial</label><input type="email" id="auth-soc-email" class="input-control" placeholder="contato@suaempresa.com.br"></div>
+              </details>
+            </div>
+            <div id="auth-notif-wrap" class="form-group" style="background:#f6faf7; border:1px solid var(--border); padding:11px 12px; border-radius:12px;">
+              <label style="display:flex; align-items:flex-start; gap:9px; cursor:pointer; text-transform:none; letter-spacing:0; font-size:0.8rem; color:var(--text); margin:0;">
+                <input type="checkbox" id="auth-allow-notifs" checked style="margin-top:2px; width:16px; height:16px; accent-color:var(--primary); flex-shrink:0;">
+                <span><strong>🔔 Permitir notificações</strong><br><span style="font-size:0.73rem; color:var(--text-soft); font-weight:500;">Receba avisos sobre anúncios salvos/na sacola e novas postagens (você pode silenciar perfis quando quiser).</span></span>
+              </label>
+            </div>
             <p style="font-size:0.75rem; color:var(--text-soft); margin-bottom:12px;">
-              Você poderá adicionar sua <strong>foto de perfil</strong> logo depois de entrar, em <em>Meu Perfil</em>.
+              Você poderá adicionar sua <strong>foto e fundo de perfil</strong> logo depois de entrar, em <em>Meu Perfil</em>.
             </p>
           </div>
           <button type="submit" id="auth-submit-btn" class="btn-admin btn-admin-primary" style="width:100%; justify-content:center; padding:11px; font-size:0.86rem;">Entrar</button>
@@ -1819,6 +2061,20 @@
             </div>
 
             <div class="form-group" style="background:#f6faf7; border:1px solid var(--border); padding:13px; border-radius:12px;">
+              <label>Fundo / Capa do Perfil (arquivo do computador ou predefinido)</label>
+              <div id="prof-cover-preview" class="cover-preview-box" style="margin:6px 0 8px;">Capa verde padrão</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <label class="btn-admin btn-admin-primary" style="cursor:pointer;">
+                  🖼️ Escolher do computador
+                  <input type="file" id="prof-cover-file" accept="image/*" class="hidden" onchange="handleCoverUpload(event)">
+                </label>
+                <button type="button" class="btn-admin btn-admin-danger" onclick="removeMyCover()">Voltar ao padrão</button>
+              </div>
+              <p style="font-size:0.72rem; color:var(--text-soft); margin-top:8px;">Ou escolha um fundo pronto:</p>
+              <div id="prof-cover-presets" class="cover-presets-grid"></div>
+            </div>
+
+            <div class="form-group" style="background:#f6faf7; border:1px solid var(--border); padding:13px; border-radius:12px;">
               <label>Tipo de Perfil</label>
               <input type="hidden" id="prof-account-type" value="personal">
               <div class="account-type-selector" role="radiogroup" aria-label="Tipo de perfil">
@@ -1889,21 +2145,23 @@
                   <div id="prof-loc-preview" class="loc-preview-note is-muted">Opcional: se preencher o endereço comercial, o link do Google Maps é criado automaticamente.</div>
                 </div>
               </div>
-              <div class="form-group" style="background:#f6faf7; border:1px solid var(--border); padding:13px; border-radius:12px;">
-                <label>Foto de Capa do Perfil Profissional (opcional)</label>
-                <div id="prof-cover-preview" class="cover-preview-box" style="margin:6px 0 8px;">Capa verde padrão</div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <div id="prof-gallery-box" class="form-group" style="background:#f6faf7; border:1px solid var(--border); padding:13px; border-radius:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                  <div>
+                    <label style="margin-bottom:2px;">📸 Galeria de Fotos da Empresa (<span id="prof-gallery-count">0</span>/12)</label>
+                    <p style="font-size:0.72rem; color:var(--text-soft);">Vitrine fixa do seu perfil (loja, fachada, equipe, trabalhos). Não entra no feed de Postagens.</p>
+                  </div>
                   <label class="btn-admin btn-admin-primary" style="cursor:pointer;">
-                    🖼️ Escolher Capa
-                    <input type="file" id="prof-cover-file" accept="image/*" class="hidden" onchange="handleCoverUpload(event)">
+                    + Adicionar fotos
+                    <input type="file" id="prof-gallery-file" accept="image/*" multiple class="hidden" onchange="handleGalleryUpload(event)">
                   </label>
-                  <button type="button" class="btn-admin btn-admin-danger" onclick="removeMyCover()">Remover capa</button>
                 </div>
+                <div id="prof-gallery-grid" class="photos-edit-grid"></div>
               </div>
 
               <div class="form-grid-2">
                 <div class="form-group"><label>Título / Especialidade (ex.: Eletricista Residencial)</label><input type="text" id="prof-headline" class="input-control" maxlength="100" placeholder="Ex.: Pedreiro e reformas • Eletricista"></div>
-                <div class="form-group"><label>Horários / Atendimento</label><input type="text" id="prof-availability" class="input-control" maxlength="100" placeholder="Ex.: Seg a Sáb • 8h às 18h"></div>
+                <div class="form-group"><label for="prof-availability">Horário de funcionamento <span class="loc-req-star">*</span></label><input type="text" id="prof-availability" class="input-control" maxlength="100" placeholder="Ex.: Seg a Sex • 8h às 18h | Sáb • 8h às 12h"></div>
               </div>
 
               <div class="form-group"><label>Sobre o meu serviço (descrição completa)</label><textarea id="prof-about-service" class="input-control" rows="4" placeholder="Conte com detalhes como você trabalha, sua experiência, diferenciais, materiais, formas de pagamento ou garantia..."></textarea></div>
@@ -1914,6 +2172,18 @@
                 <div class="form-group"><label>Instagram Profissional (exclusivo do perfil profissional)</label><input type="text" id="prof-instagram" class="input-control" placeholder="@seuinstagram ou link"></div>
                 <div class="form-group"><label>Site / Portfólio (opcional)</label><input type="text" id="prof-website" class="input-control" placeholder="https://seusite.com.br"></div>
               </div>
+              <details class="extra-social-details" style="margin-bottom:13px;">
+                <summary><span>➕ Mais redes e links da empresa (Google, Cardápio, Facebook, TikTok...)</span><span>▾</span></summary>
+                <div class="form-grid-2">
+                  <div class="form-group"><label>Link no Google Empresas</label><input type="text" id="prof-soc-google" class="input-control" placeholder="https://g.page/... ou share.google/..."></div>
+                  <div class="form-group"><label>Cardápio / Catálogo / Linktree</label><input type="text" id="prof-soc-catalog" class="input-control" placeholder="https://..."></div>
+                  <div class="form-group"><label>Facebook</label><input type="text" id="prof-soc-facebook" class="input-control" placeholder="https://facebook.com/..."></div>
+                  <div class="form-group"><label>TikTok</label><input type="text" id="prof-soc-tiktok" class="input-control" placeholder="@suaempresa ou link"></div>
+                  <div class="form-group"><label>YouTube</label><input type="text" id="prof-soc-youtube" class="input-control" placeholder="https://youtube.com/..."></div>
+                  <div class="form-group"><label>LinkedIn</label><input type="text" id="prof-soc-linkedin" class="input-control" placeholder="https://linkedin.com/..."></div>
+                </div>
+                <div class="form-group" style="margin-bottom:0;"><label>E-mail comercial</label><input type="email" id="prof-soc-email" class="input-control" placeholder="contato@suaempresa.com.br"></div>
+              </details>
             </div>
 
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:6px;">
@@ -1963,6 +2233,7 @@
       <div class="modal-body">
         <div class="sub-tabs">
           <button type="button" class="sub-tab-btn active" id="mod-tab-pending" onclick="switchModTab('pending')">⏳ Pendentes (<span id="mod-pending-count">0</span>)</button>
+          <button type="button" class="sub-tab-btn" id="mod-tab-receipts" onclick="switchModTab('receipts')">🧾 Comprovantes Pix (<span id="mod-receipts-count">0</span>)</button>
           <button type="button" class="sub-tab-btn" id="mod-tab-rejected" onclick="switchModTab('rejected')">❌ Recusados (<span id="mod-rejected-count">0</span>)</button>
           <button type="button" class="sub-tab-btn" id="mod-tab-users" onclick="switchModTab('users')">👥 Perfis &amp; Verificados</button>
         </div>
@@ -1979,6 +2250,7 @@
         <button type="button" class="modal-close" style="position:absolute; top:12px; right:12px; background:rgba(255,255,255,0.92);" onclick="closeDetailsModal()">✕</button>
         <button type="button" id="details-prev" class="carousel-btn carousel-prev hidden" onclick="navigateDetailsPhoto(-1)">‹</button>
         <button type="button" id="details-next" class="carousel-btn carousel-next hidden" onclick="navigateDetailsPhoto(1)">›</button>
+        <span id="details-qty-bubble" class="qty-bubble hidden" title="Quantidade disponível"></span>
         <span id="details-counter" class="carousel-counter hidden"></span>
       </div>
       <div id="details-thumbs" class="details-thumbs hidden"></div>
@@ -2213,6 +2485,7 @@
           </div>
         </div>
         <div id="form-account-type-hint" class="form-type-hint hidden"></div>
+        <div id="form-pro-approval-alert" class="form-approval-alert hidden"></div>
 
         <div class="form-group">
           <label>Código / Slug (p/ Link)</label>
@@ -2283,17 +2556,24 @@
         </div>
 
         <div id="form-desapego-fields">
-          <div class="form-group">
-            <label>Estado de Conservação *</label>
-            <select id="edit-condition" class="input-control">
-              <option value="novo">Novo</option>
-              <option value="excelente">Usado — como novo / excelente</option>
-              <option value="bom">Usado — bom</option>
-              <option value="avarias">Usado — com avarias / para peças</option>
-            </select>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>Estado de Conservação *</label>
+              <select id="edit-condition" class="input-control">
+                <option value="novo">Novo</option>
+                <option value="excelente">Usado — como novo / excelente</option>
+                <option value="bom">Usado — bom</option>
+                <option value="avarias">Usado — com avarias / para peças</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="edit-quantity">Quantidade (opcional)</label>
+              <input type="number" id="edit-quantity" class="input-control" min="1" max="9999" step="1" placeholder="Deixe vazio p/ não exibir">
+              <p style="font-size:0.7rem; color:var(--text-soft); margin-top:3px;">Se preencher, aparece uma bolinha com o número na foto.</p>
+            </div>
           </div>
           <div class="form-group" style="background:#f6faf7; border:1px solid var(--border); padding:12px; border-radius:12px;">
-            <label>Desconto progressivo na sacola *</label>
+            <label>Permitir desconto no carrinho / sacola? *</label>
             <input type="hidden" id="edit-allow-cart-discount" value="0">
             <div id="form-cart-disc-selector" class="account-type-selector" role="radiogroup" aria-label="Permitir desconto progressivo na sacola">
               <button type="button" class="account-type-option active" data-cart-disc="0" onclick="selectAllowCartDiscount('0')">
@@ -2551,6 +2831,92 @@
     </div>
   </div>
 
+
+  <!-- ==================== MODAL: NOTIFICAÇÕES & PERFIS SILENCIADOS ==================== -->
+  <div id="notifications-modal" class="modal-backdrop hidden" onclick="if(event.target === this) closeNotificationsModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 style="font-size:1.08rem;">🔔 Notificações</h2>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button type="button" id="notif-mark-read-btn" class="btn-admin btn-admin-ghost" style="background:var(--surface-alt); color:var(--text); border-color:var(--border);" onclick="markAllNotificationsRead()">✓ Marcar lidas</button>
+          <button type="button" class="modal-close" onclick="closeNotificationsModal()">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="notif-perm-bar" class="info-callout" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;"></div>
+        <div style="background:#f6faf7; border:1px solid var(--border); border-radius:12px; padding:11px 13px; margin-bottom:13px; display:flex; flex-direction:column; gap:8px;">
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:700; color:var(--text); cursor:pointer;">
+            <input type="checkbox" id="notif-pref-favs" onchange="updateNotifPref('favsCart', this.checked)" style="width:15px; height:15px; accent-color:var(--primary);">
+            <span>Avisar sobre mudanças em anúncios salvos (♡) ou na sacola (🛍️)</span>
+          </label>
+          <label style="display:flex; align-items:center; gap:8px; font-size:0.82rem; font-weight:700; color:var(--text); cursor:pointer;">
+            <input type="checkbox" id="notif-pref-posts" onchange="updateNotifPref('posts', this.checked)" style="width:15px; height:15px; accent-color:var(--primary);">
+            <span>Avisar sobre novas postagens de qualquer perfil (exceto silenciados)</span>
+          </label>
+        </div>
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab-btn active" id="notif-tab-inbox" onclick="switchNotifTab('inbox')">📬 Alertas (<span id="notif-inbox-cnt">0</span>)</button>
+          <button type="button" class="sub-tab-btn" id="notif-tab-muted" onclick="switchNotifTab('muted')">🔕 Perfis silenciados (<span id="notif-muted-cnt">0</span>)</button>
+        </div>
+        <div id="notif-modal-content"></div>
+        <p style="font-size:0.72rem; color:var(--text-soft); margin-top:12px;">
+          ℹ️ Os alertas ficam salvos neste navegador e são disparados quando você abre ou mantém o site/app aberto (com permissão do navegador).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ENVIAR COMPROVANTE PIX (DOAÇÃO / VAKINHA) ==================== -->
+  <div id="donation-receipt-modal" class="modal-backdrop hidden" onclick="if(event.target === this) closeDonationReceiptModal()">
+    <div class="modal-box modal-sm">
+      <div class="modal-header">
+        <h2 style="font-size:1.06rem;">🧾 Confirmar Doação via Pix</h2>
+        <button type="button" class="modal-close" onclick="closeDonationReceiptModal()">✕</button>
+      </div>
+      <form onsubmit="submitDonationReceipt(event)" class="modal-body">
+        <input type="hidden" id="don-rec-listing-id">
+        <div class="info-callout" style="margin-bottom:12px;">
+          Campanha: <strong id="don-rec-title">—</strong>
+          <div id="don-rec-pix-row" style="margin-top:6px;"></div>
+        </div>
+        <div id="don-rec-schema-warn" class="pix-warning hidden" style="margin-bottom:12px;">
+          ⚠️ A tabela de comprovantes ainda não foi criada no Supabase. Peça ao Admin para rodar <code>atualizacao_doacoes_e_admin.sql</code> no SQL Editor.
+        </div>
+        <div class="form-group">
+          <label for="don-rec-amount">Valor doado (R$) *</label>
+          <input type="text" inputmode="decimal" id="don-rec-amount" class="input-control" placeholder="Ex.: 20,00" autocomplete="off" onblur="formatCurrencyInputOnBlur(this)" required>
+        </div>
+        <div class="form-group">
+          <label for="don-rec-name">Seu nome (exibido na lista após aprovação)</label>
+          <input type="text" id="don-rec-name" class="input-control" maxlength="80" placeholder="Seu nome">
+        </div>
+        <div class="form-group">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; text-transform:none; letter-spacing:0; font-size:0.8rem; color:var(--text-muted); margin:0;">
+            <input type="checkbox" id="don-rec-anon" style="width:15px; height:15px; accent-color:var(--primary);">
+            <span>Exibir como <strong>Anônimo</strong> (apenas o Admin verá seu nome/comprovante)</span>
+          </label>
+        </div>
+        <div class="form-group" style="background:#f6faf7; border:1px solid var(--border); padding:11px 12px; border-radius:12px;">
+          <label style="margin-bottom:5px;">Comprovante Pix (foto ou print) *</label>
+          <label class="btn-admin btn-admin-primary" style="cursor:pointer;">
+            📷 Selecionar comprovante
+            <input type="file" id="don-rec-file" accept="image/*" class="hidden" onchange="handleDonationReceiptFile(event)">
+          </label>
+          <p id="don-rec-file-name" style="font-size:0.73rem; color:var(--text-soft); margin-top:6px;">Nenhum arquivo selecionado. O comprovante fica visível apenas para o Administrador.</p>
+          <img id="don-rec-preview" src="" alt="Prévia do comprovante" class="hidden" style="width:100%; max-height:190px; object-fit:contain; border-radius:8px; margin-top:8px; border:1px solid var(--border); background:#fff;">
+        </div>
+        <div class="form-group">
+          <label for="don-rec-message">Mensagem de apoio (opcional)</label>
+          <textarea id="don-rec-message" class="input-control" rows="2" maxlength="200" placeholder="Força! Contando com vocês..."></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+          <button type="button" class="btn-header" onclick="closeDonationReceiptModal()">Cancelar</button>
+          <button type="submit" id="don-rec-submit-btn" class="btn-admin btn-admin-success" style="padding:10px 16px;">Enviar p/ confirmação</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="toast-container" class="toast-container"></div>
 
   <script>
@@ -2574,10 +2940,28 @@
     const CART_DISC_OFF_TOKEN = "cart_disc:0";
     function isCartDiscountToken(val) {
       const s = String(val || "").trim().toLowerCase();
-      return s === CART_DISC_ON_TOKEN || s === CART_DISC_OFF_TOKEN;
+      return /^cart_disc:[01](\|qty:\d+)?$/.test(s);
+    }
+    function parseDesapegoMeta(raw) {
+      const s = String(raw || "").trim().toLowerCase();
+      if (!s) return { allowCartDiscount: false, quantity: null };
+      const allow = s.startsWith(CART_DISC_ON_TOKEN);
+      const m = s.match(/(?:^|\|)qty:(\d+)/);
+      let qty = null;
+      if (m) {
+        const n = parseInt(m[1], 10);
+        if (Number.isFinite(n) && n >= 1) qty = Math.min(9999, n);
+      }
+      return { allowCartDiscount: allow, quantity: qty };
+    }
+    function encodeDesapegoMeta(allowCartDiscount, quantityRaw) {
+      const base = allowCartDiscount ? CART_DISC_ON_TOKEN : CART_DISC_OFF_TOKEN;
+      const n = parseInt(String(quantityRaw ?? "").trim(), 10);
+      if (Number.isFinite(n) && n >= 1) return `${base}|qty:${Math.min(9999, n)}`;
+      return base;
     }
     function isCartDiscountAllowed(sec, priceLabel) {
-      return CART_DISCOUNT_SECTIONS.has(sec) && String(priceLabel || "").trim().toLowerCase() === CART_DISC_ON_TOKEN;
+      return CART_DISCOUNT_SECTIONS.has(sec) && parseDesapegoMeta(priceLabel).allowCartDiscount;
     }
     function selectAllowCartDiscount(val) {
       const normalized = String(val || "") === "1" ? "1" : "0";
@@ -2896,6 +3280,42 @@ notify pgrst, 'reload schema';`;
     let modalEditingPostPhotos = [];
     let pendingCoverBlob = null;
     let pendingCoverRemoved = false;
+    let pendingCoverPreset = "";
+    const MAX_PROFILE_GALLERY_PHOTOS = 12;
+    const GALLERY_META_SEP = "\n|| gallery_meta:";
+    const SOCIAL_META_SEP = "\n|| social_meta:";
+    let pendingGalleryPhotos = [];
+    let categoriesExpanded = false;
+
+    // Doações (Vakinha)
+    let donationContributions = [];
+    let hasDonationsTable = true;
+    let pendingReceiptBlob = null;
+
+    // Notificações (localStorage + Supabase Realtime)
+    const STORAGE_KEY_NOTIF_PREFS = "mural_notif_prefs_v1";
+    const STORAGE_KEY_NOTIF_ITEMS = "mural_notif_items_v1";
+    const STORAGE_KEY_NOTIF_SNAP = "mural_notif_snap_v1";
+    let notifPrefs = { enabled: false, favsCart: true, posts: true, mutedIds: [] };
+    let notifItems = [];
+    let notifTab = "inbox";
+    let realtimeChannel = null;
+
+    // Fundos predefinidos de perfil
+    const PROFILE_COVER_PRESETS = [
+      { id: "default", name: "Verde Floresta", bg: "linear-gradient(135deg, #14532d 0%, #15803d 48%, #059669 100%)" },
+      { id: "mint", name: "Menta Botânica", bg: "linear-gradient(135deg, #065f46 0%, #10b981 55%, #6ee7b7 100%)" },
+      { id: "ocean", name: "Azul Oceano", bg: "linear-gradient(135deg, #0f172a 0%, #0369a1 55%, #06b6d4 100%)" },
+      { id: "sky", name: "Céu Suave", bg: "linear-gradient(135deg, #1d4ed8 0%, #3b82f6 55%, #93c5fd 100%)" },
+      { id: "sunset", name: "Pôr do Sol", bg: "linear-gradient(135deg, #9a3412 0%, #ea580c 50%, #fbbf24 100%)" },
+      { id: "berry", name: "Amora & Vinho", bg: "linear-gradient(135deg, #4c0519 0%, #9f1239 55%, #f43f5e 100%)" },
+      { id: "lavender", name: "Lavanda", bg: "linear-gradient(135deg, #3b0764 0%, #7c3aed 55%, #c4b5fd 100%)" },
+      { id: "rose", name: "Rosa Pastel", bg: "linear-gradient(135deg, #be185d 0%, #ec4899 55%, #fbcfe8 100%)" },
+      { id: "gold", name: "Dourado Quente", bg: "linear-gradient(135deg, #78350f 0%, #d97706 55%, #fde68a 100%)" },
+      { id: "sand", name: "Terra & Areia", bg: "linear-gradient(135deg, #44403c 0%, #a8a29e 55%, #e7e5e4 100%)" },
+      { id: "slate", name: "Grafite Minimal", bg: "linear-gradient(135deg, #0f172a 0%, #334155 60%, #64748b 100%)" },
+      { id: "geo", name: "Verde Geométrico", bg: "radial-gradient(circle at 20% 25%, rgba(255,255,255,0.22) 0 18%, transparent 19%), radial-gradient(circle at 82% 72%, rgba(255,255,255,0.16) 0 24%, transparent 25%), linear-gradient(135deg, #064e3b 0%, #15803d 60%, #10b981 100%)" }
+    ];
 
     const cardPhotoIndex = {};
     let currentDetailsCodigo = null;
@@ -3317,11 +3737,15 @@ notify pgrst, 'reload schema';`;
     function isPersonalProfile(prof) {
       return normalizeAccountType(prof && prof.account_type) === "personal";
     }
+    function requiresProAdminApproval(user, sec) {
+      return Boolean(user && user.role !== "admin" && isProfessionalProfile(user) && (sec === "desapego" || sec === "doacoes"));
+    }
     function canUserPublishInSection(user, sec) {
       if (!user) return false;
       if (user.role === "admin") return true;
       const meta = SECTION_META[sec];
       if (!meta) return false;
+      if (requiresProAdminApproval(user, sec)) return true;
       return meta.allowedTypes.includes(normalizeAccountType(user.account_type));
     }
     function getAccountTypeBadgeHtml(prof) {
@@ -3339,8 +3763,14 @@ notify pgrst, 'reload schema';`;
       const isPro = isProfessionalProfile({ account_type: norm });
       document.getElementById("auth-account-type").value = norm;
       syncAccountTypeSelectorUi("#auth-signup-fields", norm);
+      const hoursWrap = document.getElementById("auth-pro-hours-wrap");
+      if (hoursWrap) hoursWrap.classList.toggle("hidden", !isPro);
+      const avInp = document.getElementById("auth-availability");
+      if (avInp) avInp.required = isPro;
       const locWrap = document.getElementById("auth-pro-location-wrap");
       if (locWrap) locWrap.classList.toggle("hidden", !isPro);
+      const socWrap = document.getElementById("auth-pro-social-wrap");
+      if (socWrap) socWrap.classList.toggle("hidden", !isPro);
       const persWrap = document.getElementById("auth-personal-loc-wrap");
       if (persWrap) persWrap.classList.toggle("hidden", isPro);
       if (isPro) selectPhysicalLocation("auth", document.getElementById("auth-has-physical").value || "0");
@@ -3355,6 +3785,721 @@ notify pgrst, 'reload schema';`;
       const persWrap = document.getElementById("prof-personal-loc-wrap");
       if (persWrap) persWrap.classList.toggle("hidden", isPro);
       if (isPro) selectPhysicalLocation("prof", document.getElementById("prof-has-physical").value || "0");
+    }
+
+    // =========================================================================
+    // GALERIA DE FOTOS DA EMPRESA (SEPARADA DAS POSTAGENS — SEM SQL NOVO)
+    // =========================================================================
+    function parseAboutAndGallery(raw, explicitArr = null) {
+      let s = String(raw || "");
+      let embedded = [];
+      let social = {};
+
+      // Extrai social_meta se presente (em qualquer ordem com gallery_meta)
+      const socMatch = s.match(/\s*\|\|\s*social_meta:(\{[\s\S]*?\})(?=\s*\|\|\s*gallery_meta:|\s*$)/);
+      if (socMatch) {
+        s = s.slice(0, socMatch.index) + s.slice(socMatch.index + socMatch[0].length);
+        try {
+          const parsedSoc = JSON.parse(socMatch[1]);
+          if (parsedSoc && typeof parsedSoc === "object") social = parsedSoc;
+        } catch (e) {}
+      }
+
+      // Extrai gallery_meta se presente
+      const galMatch = s.match(/\s*\|\|\s*gallery_meta:(\[[\s\S]*?\])(?=\s*\|\|\s*social_meta:|\s*$)/);
+      if (galMatch) {
+        s = s.slice(0, galMatch.index) + s.slice(galMatch.index + galMatch[0].length);
+        try {
+          const parsedGal = JSON.parse(galMatch[1]);
+          if (Array.isArray(parsedGal)) embedded = parsedGal;
+        } catch (e) {}
+      }
+
+      const source = Array.isArray(explicitArr) && explicitArr.length ? explicitArr : embedded;
+      const gallery = source
+        .map(u => String(u || "").trim())
+        .filter(u => isHttpUrl(u))
+        .slice(0, MAX_PROFILE_GALLERY_PHOTOS);
+      return { about: s.trim(), gallery, social };
+    }
+
+    function isHttpUrl(u) {
+      const s = String(u || "").trim().toLowerCase();
+      return s.startsWith("http://") || s.startsWith("https://");
+    }
+
+    function cleanSocialLinksObj(obj) {
+      const keys = ["google_business", "catalog", "facebook", "tiktok", "youtube", "linkedin", "business_email"];
+      const out = {};
+      if (!obj || typeof obj !== "object") return out;
+      keys.forEach(k => {
+        const v = String(obj[k] || "").trim();
+        if (v) out[k] = v;
+      });
+      return out;
+    }
+
+    function encodeAboutAndGallery(about, galleryUrls = [], socialObj = null) {
+      const parsed = parseAboutAndGallery(about);
+      const cleanAbout = parsed.about;
+      const cleanGallery = (Array.isArray(galleryUrls) ? galleryUrls : [])
+        .map(u => String(u || "").trim())
+        .filter(u => isHttpUrl(u))
+        .slice(0, MAX_PROFILE_GALLERY_PHOTOS);
+      const cleanSocial = cleanSocialLinksObj(socialObj !== null ? socialObj : parsed.social);
+      let out = cleanAbout;
+      if (cleanGallery.length) out += `${GALLERY_META_SEP}${JSON.stringify(cleanGallery)}`;
+      if (Object.keys(cleanSocial).length) out += `${SOCIAL_META_SEP}${JSON.stringify(cleanSocial)}`;
+      return out;
+    }
+
+    function getProfileSocialLinks(prof) {
+      if (!prof || !isProfessionalProfile(prof)) return {};
+      return cleanSocialLinksObj(parseAboutAndGallery(prof.about_service).social);
+    }
+
+    function readSocialInputs(prefix) {
+      const g = id => String((document.getElementById(prefix + "-" + id) || {}).value || "").trim();
+      return cleanSocialLinksObj({
+        google_business: g("soc-google"),
+        catalog: g("soc-catalog"),
+        facebook: g("soc-facebook"),
+        tiktok: g("soc-tiktok"),
+        youtube: g("soc-youtube"),
+        linkedin: g("soc-linkedin"),
+        business_email: g("soc-email")
+      });
+    }
+
+    function fillSocialInputs(prefix, social) {
+      const s = social || {};
+      const set = (id, val) => { const el = document.getElementById(prefix + "-" + id); if (el) el.value = val || ""; };
+      set("soc-google", s.google_business);
+      set("soc-catalog", s.catalog);
+      set("soc-facebook", s.facebook);
+      set("soc-tiktok", s.tiktok);
+      set("soc-youtube", s.youtube);
+      set("soc-linkedin", s.linkedin);
+      set("soc-email", s.business_email);
+    }
+
+    function formatTikTokLink(raw) {
+      const v = String(raw || "").trim();
+      if (!v) return "";
+      if (isHttpUrl(v)) return v;
+      const handle = v.replace(/^@/, "").replace(/\s+/g, "");
+      return handle ? "https://www.tiktok.com/@" + encodeURIComponent(handle) : "";
+    }
+
+    // ---- FUNDOS / CAPAS DE PERFIL (UPLOAD OU PREDEFINIDO) ----
+    function getCoverPresetBg(presetId) {
+      const found = PROFILE_COVER_PRESETS.find(p => p.id === presetId);
+      return found ? found.bg : PROFILE_COVER_PRESETS[0].bg;
+    }
+
+    function getCoverStyleAttr(coverUrl) {
+      const raw = String(coverUrl || "").trim();
+      if (raw.startsWith("preset:")) {
+        return `style="background:${getCoverPresetBg(raw.slice(7))};"`;
+      }
+      return "";
+    }
+
+    function renderCoverMedia(coverUrl, alt = "") {
+      const raw = String(coverUrl || "").trim();
+      if (isHttpUrl(raw) || raw.startsWith("blob:")) {
+        return `<img src="${escapeHtml(raw)}" alt="${escapeHtml(alt)}">`;
+      }
+      return "";
+    }
+
+    function renderCoverPreviewBox(coverUrl, avatarHtml = "") {
+      const box = document.getElementById("prof-cover-preview");
+      if (!box) return;
+      const raw = String(coverUrl || "").trim();
+      box.style.background = raw.startsWith("preset:")
+        ? getCoverPresetBg(raw.slice(7))
+        : (raw && (isHttpUrl(raw) || raw.startsWith("blob:")) ? "#0d2318" : PROFILE_COVER_PRESETS[0].bg);
+      const imgHtml = renderCoverMedia(raw, "Prévia do fundo");
+      const avOverlay = avatarHtml ? `<div class="cover-preview-avatar-overlay">${avatarHtml}</div>` : "";
+      box.innerHTML = (imgHtml || `<span style="text-shadow:0 1px 4px rgba(0,0,0,0.4);">${raw.startsWith("preset:") ? escapeHtml((PROFILE_COVER_PRESETS.find(p => p.id === raw.slice(7)) || {}).name || "Fundo selecionado") : "Verde Floresta (padrão)"}</span>`) + avOverlay;
+    }
+
+    function renderCoverPresetsGrid(activePresetId = "") {
+      const grid = document.getElementById("prof-cover-presets");
+      if (!grid) return;
+      grid.innerHTML = PROFILE_COVER_PRESETS.map(p => `
+        <button type="button" class="cover-preset-btn ${activePresetId === p.id ? "active" : ""}" style="background:${p.bg};" title="${escapeHtml(p.name)}" aria-label="${escapeHtml(p.name)}" onclick="selectCoverPreset('${p.id}')"></button>
+      `).join("");
+    }
+
+    function selectCoverPreset(presetId) {
+      pendingCoverBlob = null;
+      if (presetId === "default") {
+        pendingCoverPreset = "";
+        pendingCoverRemoved = true;
+      } else {
+        pendingCoverPreset = "preset:" + presetId;
+        pendingCoverRemoved = false;
+      }
+      const avPrev = document.getElementById("prof-avatar-preview");
+      renderCoverPreviewBox(pendingCoverPreset, avPrev ? avPrev.innerHTML : "");
+      renderCoverPresetsGrid(presetId);
+    }
+
+    // ---- NOTIFICAÇÕES & PERFIS SILENCIADOS ----
+    function loadNotifState() {
+      try {
+        const p = localStorage.getItem(STORAGE_KEY_NOTIF_PREFS);
+        if (p) {
+          const parsed = JSON.parse(p);
+          if (parsed && typeof parsed === "object") {
+            notifPrefs = {
+              enabled: Boolean(parsed.enabled),
+              favsCart: parsed.favsCart !== false,
+              posts: parsed.posts !== false,
+              mutedIds: Array.isArray(parsed.mutedIds) ? parsed.mutedIds : []
+            };
+          }
+        }
+      } catch (e) {}
+      try {
+        const it = localStorage.getItem(STORAGE_KEY_NOTIF_ITEMS);
+        if (it) {
+          const parsed = JSON.parse(it);
+          if (Array.isArray(parsed)) notifItems = parsed.slice(0, 50);
+        }
+      } catch (e) {}
+    }
+    function saveNotifPrefs() { try { localStorage.setItem(STORAGE_KEY_NOTIF_PREFS, JSON.stringify(notifPrefs)); } catch (e) {} }
+    function saveNotifItems() { try { localStorage.setItem(STORAGE_KEY_NOTIF_ITEMS, JSON.stringify(notifItems.slice(0, 50))); } catch (e) {} }
+    function loadNotifSnap() {
+      try {
+        const s = localStorage.getItem(STORAGE_KEY_NOTIF_SNAP);
+        if (s) return JSON.parse(s);
+      } catch (e) {}
+      return { initialized: false, items: {}, postIds: [] };
+    }
+    function saveNotifSnap(snap) { try { localStorage.setItem(STORAGE_KEY_NOTIF_SNAP, JSON.stringify(snap)); } catch (e) {} }
+
+    function isProfileMuted(profileId) {
+      return Boolean(profileId && notifPrefs.mutedIds.includes(profileId));
+    }
+
+    function toggleMuteProfile(profileId, profileName = "") {
+      if (!profileId) return;
+      if (isProfileMuted(profileId)) {
+        notifPrefs.mutedIds = notifPrefs.mutedIds.filter(id => id !== profileId);
+        showToast(`🔔 Notificações reativadas${profileName ? " para " + profileName : ""}.`, "success");
+      } else {
+        notifPrefs.mutedIds.push(profileId);
+        showToast(`🔕 ${profileName || "Perfil"} silenciado — você não receberá alertas de novas postagens.`);
+      }
+      saveNotifPrefs();
+      if (activeSellerSlug) renderProfilePage();
+      else if (activeSection === "perfis") renderProfilesDirectory();
+      else if (activeSection === "postagens") renderPostsFeed();
+      if (!document.getElementById("notifications-modal").classList.contains("hidden")) renderNotificationsModal();
+    }
+
+    function renderNotifBadge() {
+      const el = document.getElementById("header-notif-count");
+      if (!el) return;
+      const unread = notifItems.filter(n => !n.read).length;
+      el.textContent = unread > 99 ? "99+" : unread;
+      el.classList.toggle("hidden", unread === 0);
+    }
+
+    async function requestBrowserNotifPermission() {
+      if (typeof Notification === "undefined") {
+        showToast("Este navegador não suporta notificações nativas, mas os alertas ficam no sininho 🔔.");
+        return "unsupported";
+      }
+      try {
+        const perm = await Notification.requestPermission();
+        if (perm === "granted") {
+          notifPrefs.enabled = true;
+          saveNotifPrefs();
+          showToast("🔔 Notificações ativadas neste navegador!", "success");
+        } else if (perm === "denied") {
+          showToast("Permissão bloqueada no navegador. Você pode liberar clicando no cadeado da barra de endereço.", "error");
+        }
+        if (!document.getElementById("notifications-modal").classList.contains("hidden")) renderNotificationsModal();
+        return perm;
+      } catch (e) {
+        return "default";
+      }
+    }
+
+    function fireBrowserNotification(title, body, onClickFn = null) {
+      if (!notifPrefs.enabled) return;
+      if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
+      try {
+        const n = new Notification(title, {
+          body: body || "",
+          icon: storeConfig.logoUrl || undefined
+        });
+        if (onClickFn) n.onclick = () => { window.focus(); onClickFn(); n.close(); };
+      } catch (e) {}
+    }
+
+    function pushInAppNotification({ type, title, body, targetCodigo = "", targetSellerSlug = "", fireNative = false }) {
+      const item = {
+        id: "n-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        type,
+        title,
+        body,
+        createdAt: new Date().toISOString(),
+        read: false,
+        targetCodigo,
+        targetSellerSlug
+      };
+      notifItems.unshift(item);
+      if (notifItems.length > 50) notifItems = notifItems.slice(0, 50);
+      saveNotifItems();
+      renderNotifBadge();
+      if (fireNative) {
+        fireBrowserNotification(title, body, () => openNotificationTarget(item.id));
+      }
+    }
+
+    function checkNotificationsOnSync(isRealtime = false) {
+      const snap = loadNotifSnap();
+      const watchedSet = new Set([...favCodigos, ...cartCodigos]);
+      const nextItems = {};
+      products.forEach(p => {
+        nextItems[p.codigo] = { finalPrice: getFinalPrice(p), status: p.status, approvalStatus: p.approvalStatus };
+      });
+      const proPosts = getPublishedCompanyPosts();
+      const nextPostIds = proPosts.slice(0, 100).map(p => p.id);
+
+      if (!snap.initialized) {
+        saveNotifSnap({ initialized: true, items: nextItems, postIds: nextPostIds });
+        return;
+      }
+
+      if (notifPrefs.favsCart) {
+        watchedSet.forEach(codigo => {
+          const prev = snap.items && snap.items[codigo];
+          const cur = products.find(p => p.codigo === codigo);
+          if (!prev || !cur || cur.approvalStatus !== "aprovado") return;
+          const curFinal = getFinalPrice(cur);
+          if (PROMO_SECTIONS.has(cur.section) && curFinal < prev.finalPrice) {
+            pushInAppNotification({
+              type: "price",
+              title: "📉 Baixou o preço!",
+              body: `${cur.title} caiu de ${formatBRL(prev.finalPrice)} para ${formatBRL(curFinal)}.`,
+              targetCodigo: cur.codigo,
+              fireNative: isRealtime || notifPrefs.enabled
+            });
+          } else if (cur.status !== prev.status) {
+            const stLabel = cur.status === "reservado" ? "foi marcado como Reservado ⏳"
+              : cur.status === "vendido" ? "foi vendido / encerrado 🔴"
+              : "voltou a ficar disponível! 🟢";
+            pushInAppNotification({
+              type: "status",
+              title: "🔔 Atualização de anúncio salvo",
+              body: `${cur.title} ${stLabel}`,
+              targetCodigo: cur.codigo,
+              fireNative: isRealtime || notifPrefs.enabled
+            });
+          }
+        });
+      }
+
+      if (notifPrefs.posts) {
+        const oldSet = new Set(Array.isArray(snap.postIds) ? snap.postIds : []);
+        const newPosts = proPosts.filter(p => !oldSet.has(p.id)).slice(0, 5);
+        newPosts.forEach(post => {
+          if (currentUser && post.profile_id === currentUser.id) return;
+          if (isProfileMuted(post.profile_id)) return;
+          const author = profiles.find(u => u.id === post.profile_id);
+          const authorName = author ? author.name : "Empresa";
+          pushInAppNotification({
+            type: "post",
+            title: `📰 Nova postagem de ${authorName}`,
+            body: (post.title || post.content || "Confira a novidade no perfil.").slice(0, 120),
+            targetSellerSlug: author ? author.slug : "",
+            fireNative: isRealtime || notifPrefs.enabled
+          });
+        });
+      }
+
+      saveNotifSnap({ initialized: true, items: nextItems, postIds: nextPostIds });
+    }
+
+    function setupRealtimeNotifications() {
+      if (realtimeChannel || !sb || !sb.channel) return;
+      try {
+        realtimeChannel = sb.channel("mural-live-notifs")
+          .on("postgres_changes", { event: "UPDATE", schema: "public", table: "listings" }, () => {
+            refreshFromCloud(false, true);
+          })
+          .on("postgres_changes", { event: "INSERT", schema: "public", table: "profile_posts" }, () => {
+            refreshFromCloud(false, true);
+          })
+          .subscribe();
+      } catch (e) {}
+    }
+
+    function openNotificationsModal() {
+      notifTab = "inbox";
+      renderNotificationsModal();
+      document.getElementById("notifications-modal").classList.remove("hidden");
+    }
+    function closeNotificationsModal() { document.getElementById("notifications-modal").classList.add("hidden"); }
+    function switchNotifTab(tab) { notifTab = tab; renderNotificationsModal(); }
+    function updateNotifPref(key, val) {
+      notifPrefs[key] = Boolean(val);
+      if (val) notifPrefs.enabled = true;
+      saveNotifPrefs();
+      showToast("Preferência de notificação salva.");
+    }
+    function markAllNotificationsRead() {
+      notifItems.forEach(n => { n.read = true; });
+      saveNotifItems();
+      renderNotifBadge();
+      renderNotificationsModal();
+      showToast("Todas as notificações marcadas como lidas.");
+    }
+    function clearAllNotifications() {
+      notifItems = [];
+      saveNotifItems();
+      renderNotifBadge();
+      renderNotificationsModal();
+    }
+    function openNotificationTarget(notifId) {
+      const n = notifItems.find(x => x.id === notifId);
+      if (n) { n.read = true; saveNotifItems(); renderNotifBadge(); }
+      closeNotificationsModal();
+      if (!n) return;
+      if (n.targetCodigo) {
+        const prod = products.find(p => p.codigo === n.targetCodigo);
+        if (prod) { selectSection(prod.section); openDetailsModal(prod.codigo); return; }
+      }
+      if (n.targetSellerSlug) {
+        filterBySeller(n.targetSellerSlug, "postagens");
+      }
+    }
+
+    function renderNotificationsModal() {
+      const permBar = document.getElementById("notif-perm-bar");
+      const favChk = document.getElementById("notif-pref-favs");
+      const postChk = document.getElementById("notif-pref-posts");
+      if (favChk) favChk.checked = notifPrefs.favsCart;
+      if (postChk) postChk.checked = notifPrefs.posts;
+
+      if (permBar) {
+        if (typeof Notification === "undefined") {
+          permBar.innerHTML = `<span>ℹ️ Seu navegador não suporta pop-ups de notificação; os avisos aparecem aqui no sininho.</span>`;
+        } else if (Notification.permission === "granted") {
+          permBar.innerHTML = `<span>🟢 <strong>Notificações do navegador ativadas.</strong></span><button type="button" class="btn-header" style="padding:5px 10px; font-size:0.75rem;" onclick="clearAllNotifications()">Limpar alertas</button>`;
+        } else if (Notification.permission === "denied") {
+          permBar.innerHTML = `<span>⚠️ <strong>Bloqueado no navegador.</strong> Libere no ícone de cadeado da barra de endereço para receber pop-ups.</span>`;
+        } else {
+          permBar.innerHTML = `<span>🔔 Deseja receber avisos pop-up deste navegador?</span><button type="button" class="btn-admin btn-admin-primary" onclick="requestBrowserNotifPermission()">Ativar agora</button>`;
+        }
+      }
+
+      document.getElementById("notif-inbox-cnt").textContent = notifItems.length;
+      document.getElementById("notif-muted-cnt").textContent = notifPrefs.mutedIds.length;
+      document.getElementById("notif-tab-inbox").classList.toggle("active", notifTab === "inbox");
+      document.getElementById("notif-tab-muted").classList.toggle("active", notifTab === "muted");
+      const box = document.getElementById("notif-modal-content");
+      if (!box) return;
+
+      if (notifTab === "muted") {
+        if (!notifPrefs.mutedIds.length) {
+          box.innerHTML = `<p style="text-align:center; color:var(--text-soft); font-size:0.85rem; padding:22px 0;">Nenhum perfil silenciado. Para silenciar, clique em <strong>🔕</strong> dentro de um perfil ou postagem.</p>`;
+          return;
+        }
+        box.innerHTML = notifPrefs.mutedIds.map(id => {
+          const u = profiles.find(p => p.id === id);
+          const name = u ? u.name : "Perfil removido";
+          return `
+            <div class="user-row">
+              <div style="display:flex; align-items:center; gap:9px;">
+                <div class="avatar-sm">${renderAvatarInner(name, u ? u.avatar_url : "")}</div>
+                <strong style="font-size:0.86rem;">${escapeHtml(name)}</strong>
+              </div>
+              <button type="button" class="btn-card-edit bce-green" onclick="toggleMuteProfile('${escapeHtml(id)}', '${escapeHtml(name)}')">🔔 Reativar</button>
+            </div>`;
+        }).join("");
+        return;
+      }
+
+      if (!notifItems.length) {
+        box.innerHTML = `<p style="text-align:center; color:var(--text-soft); font-size:0.85rem; padding:26px 0;">Nenhuma notificação por enquanto. Salve anúncios (♡) ou adicione à sacola para acompanhar!</p>`;
+        return;
+      }
+      box.innerHTML = notifItems.map(n => `
+        <div class="notif-item ${n.read ? "" : "is-unread"}" onclick="openNotificationTarget('${escapeHtml(n.id)}')">
+          <span class="notif-dot ${n.read ? "read" : ""}"></span>
+          <div style="flex:1; min-width:0;">
+            <strong style="font-size:0.85rem; color:var(--text); display:block;">${escapeHtml(n.title)}</strong>
+            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(n.body)}</p>
+            <span style="font-size:0.7rem; color:var(--text-soft);">${escapeHtml(formatDatePtBr(n.createdAt, true))}</span>
+          </div>
+        </div>`).join("");
+    }
+
+    // ---- DOAÇÕES / VAKINHA (METAS + COMPROVANTE PIX) ----
+    function openSingleImageLightbox(url, title = "Imagem") {
+      if (!url) return;
+      lightboxPhotos = [url];
+      lightboxIdx = 0;
+      document.getElementById("lightbox-title").textContent = title;
+      renderLightbox();
+      document.getElementById("lightbox-modal").classList.remove("hidden");
+    }
+
+    function getCampaignStats(listingId, goalAmount) {
+      const list = donationContributions
+        .filter(c => c.listing_id === listingId && c.status === "aprovado")
+        .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      const raised = Number(list.reduce((acc, c) => acc + (Number(c.amount) || 0), 0).toFixed(2));
+      const goal = Math.max(0, Number(goalAmount) || 0);
+      const pct = goal > 0 ? Math.min(100, Math.round((raised / goal) * 100)) : 0;
+      return { raised, goal, pct, count: list.length, list };
+    }
+
+    function renderVakinhaProgressHtml(prod) {
+      const st = getCampaignStats(prod.id, prod.goalAmount);
+      const isDone = st.goal > 0 && st.raised >= st.goal;
+      return `
+        <div class="vakinha-box">
+          <div class="vakinha-amounts">
+            <div>
+              <span class="vakinha-raised">${formatBRL(st.raised)}</span>
+              ${st.goal > 0 ? `<span class="vakinha-goal"> de ${formatBRL(st.goal)}</span>` : `<span class="vakinha-goal"> arrecadados</span>`}
+            </div>
+            ${st.goal > 0 ? `<span class="vakinha-pct ${isDone ? "is-done" : ""}">${isDone ? "🎉 Meta batida!" : st.pct + "%"}</span>` : ""}
+          </div>
+          ${st.goal > 0 ? `<div class="vakinha-track"><div class="vakinha-fill" style="width:${st.pct}%;"></div></div>` : ""}
+          <div class="vakinha-meta">
+            <span>💛 ${st.count} contribuição(ões) confirmada(s)</span>
+            ${st.goal > 0 && !isDone ? `<span>Faltam ${formatBRL(Math.max(0, st.goal - st.raised))}</span>` : ""}
+          </div>
+        </div>`;
+    }
+
+    function openDonationReceiptModal(listingId) {
+      if (!currentUser) {
+        showToast("Entre na sua conta para enviar o comprovante Pix.");
+        openAuthModal();
+        return;
+      }
+      const prod = products.find(p => p.id === listingId);
+      if (!prod) return;
+      pendingReceiptBlob = null;
+      document.getElementById("don-rec-listing-id").value = prod.id;
+      document.getElementById("don-rec-title").textContent = prod.title;
+      const pixRow = document.getElementById("don-rec-pix-row");
+      pixRow.innerHTML = prod.pixKey
+        ? `<span style="font-size:0.78rem;"><strong>Chave Pix:</strong> ${escapeHtml(prod.pixKey)}</span> <button type="button" class="btn-share" style="margin-left:4px;" onclick="copyPixKey('${escapeHtml(prod.pixKey)}')">📋 Copiar</button>`
+        : `<span style="font-size:0.76rem; color:#b45309;">Esta campanha não cadastrou chave Pix.</span>`;
+      document.getElementById("don-rec-schema-warn").classList.toggle("hidden", hasDonationsTable);
+      document.getElementById("don-rec-amount").value = "";
+      document.getElementById("don-rec-name").value = currentUser.name || "";
+      document.getElementById("don-rec-anon").checked = false;
+      document.getElementById("don-rec-message").value = "";
+      document.getElementById("don-rec-file").value = "";
+      document.getElementById("don-rec-file-name").textContent = "Nenhum arquivo selecionado. O comprovante fica visível apenas para o Administrador.";
+      const prev = document.getElementById("don-rec-preview");
+      prev.src = ""; prev.classList.add("hidden");
+      document.getElementById("donation-receipt-modal").classList.remove("hidden");
+    }
+    function closeDonationReceiptModal() { document.getElementById("donation-receipt-modal").classList.add("hidden"); }
+
+    async function handleDonationReceiptFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        pendingReceiptBlob = await compressImageToBlob(file, 1200, 0.82);
+        const url = URL.createObjectURL(pendingReceiptBlob);
+        const prev = document.getElementById("don-rec-preview");
+        prev.src = url; prev.classList.remove("hidden");
+        document.getElementById("don-rec-file-name").textContent = "✅ Comprovante pronto: " + file.name;
+      } catch (e) {
+        showToast("Erro ao ler a imagem do comprovante.", "error");
+      }
+    }
+
+    async function submitDonationReceipt(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      if (!hasDonationsTable) {
+        showToast("Peça ao Admin para rodar atualizacao_doacoes_e_admin.sql no Supabase.", "error");
+        return;
+      }
+      const listingId = document.getElementById("don-rec-listing-id").value;
+      const amount = parseBRLInput(document.getElementById("don-rec-amount").value);
+      if (!Number.isFinite(amount) || amount <= 0) {
+        showToast("Informe um valor válido maior que zero (ex.: 20,00).", "error");
+        return;
+      }
+      if (!pendingReceiptBlob) {
+        showToast("Anexe a foto ou print do comprovante Pix.", "error");
+        return;
+      }
+      const btn = document.getElementById("don-rec-submit-btn");
+      btn.disabled = true; btn.textContent = "Enviando...";
+      try {
+        const path = `${currentUser.id}/receipts/pix_${Date.now()}.jpg`;
+        const receiptUrl = await uploadBlobToBucket("portal-photos", path, pendingReceiptBlob, "image/jpeg");
+        const donorName = document.getElementById("don-rec-name").value.trim() || currentUser.name || "Apoiador";
+        const isAnon = document.getElementById("don-rec-anon").checked;
+        const message = document.getElementById("don-rec-message").value.trim();
+
+        const { error } = await sb.from("donation_contributions").insert({
+          listing_id: listingId,
+          donor_id: currentUser.id,
+          donor_name: donorName,
+          is_anonymous: isAnon,
+          amount,
+          receipt_url: receiptUrl,
+          message,
+          status: "pendente"
+        });
+        if (error) throw error;
+        closeDonationReceiptModal();
+        await refreshFromCloud(false);
+        if (!document.getElementById("details-modal").classList.contains("hidden") && currentDetailsCodigo) {
+          openDetailsModal(currentDetailsCodigo);
+        }
+        showToast("🧾 Comprovante enviado! Assim que o Admin confirmar, o valor entra na meta.", "success");
+      } catch (err) {
+        showToast("Erro ao enviar comprovante: " + (err.message || ""), "error");
+      } finally {
+        btn.disabled = false; btn.textContent = "Enviar p/ confirmação";
+      }
+    }
+
+    async function approveDonationContribution(id) {
+      const { error } = await sb.from("donation_contributions")
+        .update({ status: "aprovado", rejection_reason: "", reviewed_at: new Date().toISOString() })
+        .eq("id", id);
+      if (error) { showToast("Erro ao confirmar: " + error.message, "error"); return; }
+      await refreshFromCloud(false);
+      renderModerationContent();
+      showToast("✅ Doação confirmada e somada na meta!", "success");
+    }
+
+    async function rejectDonationContributionPrompt(id) {
+      const reason = prompt("Motivo da recusa do comprovante:", "Comprovante ilegível ou valor divergente.");
+      if (reason === null) return;
+      const { error } = await sb.from("donation_contributions")
+        .update({ status: "recusado", rejection_reason: reason.trim(), reviewed_at: new Date().toISOString() })
+        .eq("id", id);
+      if (error) { showToast("Erro ao recusar: " + error.message, "error"); return; }
+      await refreshFromCloud(false);
+      renderModerationContent();
+      showToast("Comprovante recusado.");
+    }
+
+    function confirmAdminDeleteProfile(userId) {
+      const u = profiles.find(p => p.id === userId);
+      if (!u) return;
+      if (currentUser && u.id === currentUser.id) {
+        showToast("Você não pode excluir o próprio perfil.", "error");
+        return;
+      }
+      openConfirmModal(
+        "Excluir perfil permanentemente?",
+        `Tem certeza que deseja excluir o perfil "${u.name}"? Todos os anúncios, postagens, comentários, curtidas e avaliações dessa conta também serão apagados. (Doações já confirmadas permanecem na meta.)`,
+        async () => {
+          const { error } = await sb.rpc("admin_delete_profile", { target_user_id: userId });
+          if (error) {
+            const msg = String(error.message || "");
+            if (error.code === "PGRST202" || error.code === "42883" || /could not find the function|does not exist/i.test(msg)) {
+              showToast("Rode atualizacao_doacoes_e_admin.sql no SQL Editor do Supabase para liberar a exclusão de perfis.", "error");
+            } else {
+              showToast("Erro ao excluir perfil: " + msg, "error");
+            }
+            return;
+          }
+          if (activeSellerSlug === u.slug) activeSellerSlug = "";
+          await refreshFromCloud(false);
+          renderModerationContent();
+          showToast(`🗑️ Perfil "${u.name}" excluído permanentemente.`);
+        }
+      );
+    }
+
+    function getProfileAboutText(prof) {
+      if (!prof) return "";
+      return parseAboutAndGallery(prof.about_service, prof.gallery_photos).about;
+    }
+
+    function getProfileGallery(prof) {
+      if (!prof || !isProfessionalProfile(prof)) return [];
+      return parseAboutAndGallery(prof.about_service, prof.gallery_photos).gallery;
+    }
+
+    function renderProfileGalleryEdit() {
+      const grid = document.getElementById("prof-gallery-grid");
+      const cnt = document.getElementById("prof-gallery-count");
+      if (cnt) cnt.textContent = pendingGalleryPhotos.length;
+      if (!grid) return;
+      if (!pendingGalleryPhotos.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1; font-size:0.75rem; color:var(--text-soft);">Nenhuma foto na galeria ainda. Adicione fotos fixas da sua loja, equipe ou portfólio.</p>`;
+        return;
+      }
+      grid.innerHTML = pendingGalleryPhotos.map((item, i) => `
+        <div class="photo-edit-item">
+          <img src="${escapeHtml(item.url)}" alt="Foto da galeria ${i + 1}" />
+          <button type="button" class="photo-remove-btn" onclick="removeGalleryPhoto(${i})" title="Remover foto">×</button>
+        </div>`).join("");
+    }
+
+    async function handleGalleryUpload(event) {
+      const files = Array.from(event.target.files || []);
+      event.target.value = "";
+      if (!files.length) return;
+      const slots = Math.max(0, MAX_PROFILE_GALLERY_PHOTOS - pendingGalleryPhotos.length);
+      if (slots === 0) {
+        showToast(`Limite de ${MAX_PROFILE_GALLERY_PHOTOS} fotos na galeria da empresa.`, "error");
+        return;
+      }
+      for (const file of files.slice(0, slots)) {
+        try {
+          const blob = await compressImageToBlob(file, 1080, 0.8);
+          pendingGalleryPhotos.push({ url: URL.createObjectURL(blob), blob });
+        } catch (e) { showToast("Erro ao processar uma foto da galeria.", "error"); }
+      }
+      if (files.length > slots) {
+        showToast(`Apenas ${slots} foto(s) adicionada(s) — limite máximo de ${MAX_PROFILE_GALLERY_PHOTOS}.`);
+      } else {
+        showToast("Foto(s) adicionada(s)! Clique em 'Salvar perfil completo' para publicar.", "success");
+      }
+      renderProfileGalleryEdit();
+    }
+
+    function removeGalleryPhoto(i) {
+      pendingGalleryPhotos.splice(i, 1);
+      renderProfileGalleryEdit();
+    }
+
+    function openAccountGallery() {
+      if (!currentUser) { openAuthModal(); return; }
+      openAccountModal();
+      switchAccountTab("profile");
+      setTimeout(() => {
+        const box = document.getElementById("prof-gallery-box");
+        if (box) box.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 80);
+    }
+
+    function openProfileGalleryLightbox(profileId, startIdx = 0) {
+      const prof = profiles.find(u => u.id === profileId);
+      if (!prof) return;
+      const photos = getProfileGallery(prof);
+      if (!photos.length) return;
+      lightboxPhotos = photos;
+      lightboxIdx = startIdx < photos.length ? startIdx : 0;
+      document.getElementById("lightbox-title").textContent = `📸 Fotos — ${prof.name}`;
+      renderLightbox();
+      document.getElementById("lightbox-modal").classList.remove("hidden");
     }
 
     // =========================================================================
@@ -3760,6 +4905,7 @@ notify pgrst, 'reload schema';`;
         price: Number(row.price) || 0,
         priceLabel: (sec === "desapego" || isCartDiscountToken(row.price_label)) ? "" : (row.price_label || ""),
         allowCartDiscount: isCartDiscountAllowed(sec, row.price_label),
+        quantity: sec === "desapego" ? parseDesapegoMeta(row.price_label).quantity : null,
         discountPercent: Number(row.discount_percent) || 0,
         status: normalizeStatus(row.status),
         conservacao: normalizeConservacao(row.conservacao),
@@ -3790,7 +4936,7 @@ notify pgrst, 'reload schema';`;
       };
     }
 
-    async function refreshFromCloud(showMsg = false) {
+    async function refreshFromCloud(showMsg = false, isRealtime = false) {
       const loadingEl = document.getElementById("loading-state");
       const badgeEl = document.getElementById("cloud-status-badge");
       const pillEl = document.getElementById("backend-mode-pill");
@@ -3923,11 +5069,38 @@ notify pgrst, 'reload schema';`;
           postComments = commentsRes.data || [];
         }
 
+        // Busca contribuições de doações (admin vê tudo c/ comprovante; público vê view sem comprovante)
+        if (currentUser && currentUser.role === "admin") {
+          const donRes = await sb.from("donation_contributions").select("*").order("created_at", { ascending: false });
+          if (donRes.error) { hasDonationsTable = false; donationContributions = []; }
+          else { hasDonationsTable = true; donationContributions = donRes.data || []; }
+        } else {
+          const pubDonRes = await sb.from("donation_contributions_public").select("*").order("created_at", { ascending: false });
+          if (pubDonRes.error) {
+            hasDonationsTable = false;
+            donationContributions = [];
+          } else {
+            hasDonationsTable = true;
+            const list = pubDonRes.data || [];
+            if (currentUser) {
+              const ownRes = await sb.from("donation_contributions").select("id, listing_id, donor_id, donor_name, is_anonymous, amount, message, status, rejection_reason, created_at").eq("donor_id", currentUser.id).neq("status", "aprovado");
+              if (!ownRes.error && Array.isArray(ownRes.data)) {
+                donationContributions = [...ownRes.data, ...list];
+              } else {
+                donationContributions = list;
+              }
+            } else {
+              donationContributions = list;
+            }
+          }
+        }
+
         const missingSqls = [];
         if (!hasExtendedProfileSchema || !hasPostsTable || !hasReviewsTable) missingSqls.push("atualizacao_perfis_completos.sql");
         if (!hasAccountTypeColumn) missingSqls.push("atualizacao_7_abas_e_perfis.sql");
         if (!hasLikesTable || !hasCommentsTable) missingSqls.push("atualizacao_curtidas_comentarios.sql");
         if (!hasCategoriesColumn) missingSqls.push("atualizacao_categorias.sql");
+        if (!hasDonationsTable) missingSqls.push("atualizacao_doacoes_e_admin.sql");
 
         const warnBar = document.getElementById("schema-warning-bar");
         const warnText = document.getElementById("schema-warning-text");
@@ -3944,6 +5117,7 @@ notify pgrst, 'reload schema';`;
         if (badgeEl) { badgeEl.textContent = "🟢 Online na nuvem"; badgeEl.classList.remove("hidden"); }
         if (pillEl) { pillEl.textContent = "Supabase Conectado"; pillEl.className = "mode-pill"; }
 
+        checkNotificationsOnSync(isRealtime);
         renderAll();
         if (showMsg) showToast("Dados atualizados da nuvem!", "success");
       } catch (err) {
@@ -3962,6 +5136,10 @@ notify pgrst, 'reload schema';`;
       const wa = cleanWa(extra.whatsapp || meta.whatsapp || "");
       const neigh = extra.neighborhood || meta.neighborhood || "";
       const accountType = normalizeAccountType(extra.account_type || meta.account_type || "personal");
+      const availability = String(extra.availability ?? meta.availability ?? "").trim();
+      const instagram = String(extra.instagram ?? meta.instagram ?? "").trim();
+      const website = String(extra.website ?? meta.website ?? "").trim();
+      const aboutService = String(extra.about_service ?? meta.about_service ?? "").trim();
       const baseRow = {
         id: user.id,
         slug,
@@ -3971,9 +5149,14 @@ notify pgrst, 'reload schema';`;
         neighborhood: neigh
       };
       const fullRow = { ...baseRow, account_type: accountType };
+      if (availability) fullRow.availability = availability;
+      if (instagram) fullRow.instagram = instagram;
+      if (website) fullRow.website = website;
+      if (aboutService) fullRow.about_service = aboutService;
       const { error } = await sb.from("profiles").upsert(fullRow, { onConflict: "id", ignoreDuplicates: true });
-      if (error && (String(error.message || "").includes("account_type") || error.code === "PGRST204" || error.code === "42703")) {
-        await sb.from("profiles").upsert(baseRow, { onConflict: "id", ignoreDuplicates: true });
+      if (error && (String(error.message || "").includes("column") || String(error.message || "").includes("account_type") || error.code === "PGRST204" || error.code === "42703")) {
+        const retry = await sb.from("profiles").upsert({ ...baseRow, account_type: accountType }, { onConflict: "id", ignoreDuplicates: true });
+        if (retry.error) await sb.from("profiles").upsert(baseRow, { onConflict: "id", ignoreDuplicates: true });
       }
     }
 
@@ -4113,7 +5296,7 @@ notify pgrst, 'reload schema';`;
 
       const isProfileView = Boolean(activeSellerSlug && profiles.some(u => u.slug === activeSellerSlug));
       const filtersBar = document.getElementById("filters-bar");
-      const catTabs = document.getElementById("category-tabs");
+      const catTabsWrap = document.getElementById("category-tabs-wrap");
       const infoStrip = document.getElementById("info-strip");
       const profilePage = document.getElementById("profile-page");
       const postsFeedPage = document.getElementById("posts-feed-page");
@@ -4124,9 +5307,10 @@ notify pgrst, 'reload schema';`;
         if (filtersBar) filtersBar.classList.add("hidden");
         const ferHide = document.getElementById("filters-extra-row");
         if (ferHide) ferHide.classList.add("hidden");
-        if (catTabs) catTabs.classList.add("hidden");
+        if (catTabsWrap) catTabsWrap.classList.add("hidden");
         if (infoStrip) infoStrip.classList.add("hidden");
         postsFeedPage.classList.add("hidden");
+        profilesGrid.classList.remove("is-sectioned");
         profilesGrid.classList.add("hidden");
         productsGrid.classList.add("hidden");
         document.getElementById("load-more-wrap").classList.add("hidden");
@@ -4140,11 +5324,12 @@ notify pgrst, 'reload schema';`;
         if (ferShow) ferShow.classList.remove("hidden");
         const isNonListingTab = activeSection === "perfis" || activeSection === "postagens";
         if (infoStrip) infoStrip.classList.toggle("hidden", isNonListingTab);
-        if (catTabs) catTabs.classList.toggle("hidden", isNonListingTab);
+        if (catTabsWrap) catTabsWrap.classList.toggle("hidden", isNonListingTab);
 
         if (activeSection === "postagens") {
           productsGrid.classList.add("hidden");
           document.getElementById("load-more-wrap").classList.add("hidden");
+          profilesGrid.classList.remove("is-sectioned");
           profilesGrid.classList.add("hidden");
           emptyEl.classList.add("hidden");
           postsFeedPage.classList.remove("hidden");
@@ -4157,6 +5342,7 @@ notify pgrst, 'reload schema';`;
           renderProfilesDirectory();
         } else {
           postsFeedPage.classList.add("hidden");
+          profilesGrid.classList.remove("is-sectioned");
           profilesGrid.classList.add("hidden");
           productsGrid.classList.remove("hidden");
           renderCategories();
@@ -4165,13 +5351,14 @@ notify pgrst, 'reload schema';`;
       }
       renderCartBadge();
       renderFavsBadge();
+      renderNotifBadge();
     }
 
     function updateHeaderAndInfoStrip() {
       const approvedAvail = products.filter(p => p.approvalStatus === "aprovado" && p.status === "disponivel").length;
       document.getElementById("available-count-badge").textContent = `${approvedAvail} ativos`;
 
-      const pendingCount = products.filter(p => p.approvalStatus === "pendente").length;
+      const pendingCount = products.filter(p => p.approvalStatus === "pendente").length + donationContributions.filter(c => c.status === "pendente").length;
       document.getElementById("admin-pending-pill").textContent = pendingCount;
       const hdrPend = document.getElementById("hdr-pending-pill");
       hdrPend.textContent = pendingCount;
@@ -4207,7 +5394,7 @@ notify pgrst, 'reload schema';`;
         const showPromo = activeSection === "desapego" && (t2 > 0 || t3 > 0);
         promoEl.classList.toggle("hidden", !showPromo);
         if (showPromo) {
-          promoEl.textContent = `🛍️ Desconto na Sacola (Desapego): ${t2}% OFF (2 itens) • ${t3}% OFF (3+) em anúncios participantes`;
+          promoEl.textContent = `🛍️ Desconto na sacola (Desapego): apenas em anúncios que permitem desconto (${t2}% em 2 • ${t3}% em 3+)`;
         }
       }
 
@@ -4508,7 +5695,7 @@ notify pgrst, 'reload schema';`;
         if (activeNeighborhoodFilter !== "all" && normalizeNeighKey(rawRegion) !== activeNeighborhoodFilter) return false;
         if (q) {
           const hayParts = isPro
-            ? [u.name, u.headline, u.bio, u.about_service, u.specialties, rawRegion, uLoc.fullAddress, u.slug]
+            ? [u.name, u.headline, u.bio, getProfileAboutText(u), u.specialties, rawRegion, uLoc.fullAddress, u.slug]
             : [u.name, u.bio, rawRegion, u.slug];
           if (!hayParts.join(" ").toLowerCase().includes(q)) return false;
         }
@@ -4555,11 +5742,18 @@ notify pgrst, 'reload schema';`;
         const specs = isPro ? parseSpecialties(u.specialties).slice(0, 4) : [];
         const adsCount = products.filter(p => p.ownerId === u.id && p.approvalStatus === "aprovado").length;
         const postsCount = isPro ? profilePosts.filter(p => p.profile_id === u.id).length : 0;
+        const galleryCount = isPro ? getProfileGallery(u).length : 0;
         const wa = cleanWa(u.whatsapp);
         const igUrl = isPro ? formatInstagramLink(u.instagram) : "";
+        const webUrl = isPro ? safeExternalUrl(u.website) : "";
+        const soc = isPro ? getProfileSocialLinks(u) : {};
+        const gUrl = safeExternalUrl(soc.google_business || "");
+        const catUrl = safeExternalUrl(soc.catalog || "");
+        const muted = isProfileMuted(u.id);
+        const isMe = Boolean(currentUser && currentUser.id === u.id);
         return `
           <article class="profile-dir-card">
-            <div class="profile-dir-cover" style="${!isPro ? "height:44px;" : ""}">${isPro && u.cover_url ? `<img src="${escapeHtml(u.cover_url)}" alt="">` : ""}</div>
+            <div class="profile-dir-cover" ${getCoverStyleAttr(u.cover_url)}>${renderCoverMedia(u.cover_url, "")}</div>
             <div class="profile-dir-body">
               <div class="profile-dir-avatar-row">
                 <div class="profile-dir-avatar">${renderAvatarInner(u.name, u.avatar_url)}</div>
@@ -4585,11 +5779,20 @@ notify pgrst, 'reload schema';`;
                   ${uLoc.hasPhysical && uLoc.fullAddress ? `<p class="loc-address-line">${escapeHtml(uLoc.fullAddress)}</p>` : ""}
                   ${uLoc.hasPhysical && mInfo.url ? `<a href="${escapeHtml(mInfo.url)}" target="_blank" rel="noopener noreferrer" class="loc-link-inline">🗺️ ${escapeHtml(mInfo.label)}</a>` : (uLoc.region ? `<span class="loc-home-badge">🚗 Sem endereço fixo</span>` : "")}`;
               })()}
-              <p class="profile-dir-bio">${escapeHtml(u.bio || (isPro ? u.about_service : "") || "Sem bio cadastrada ainda.")}</p>
+              ${isPro && u.availability ? `<p style="font-size:0.74rem; color:var(--text-soft); font-weight:600; margin-top:4px;">🕐 ${escapeHtml(u.availability)}</p>` : ""}
+              <p class="profile-dir-bio">${escapeHtml(u.bio || (isPro ? getProfileAboutText(u) : "") || "Sem bio cadastrada ainda.")}</p>
               ${specs.length ? `<div class="specialty-chips" style="margin-top:9px;">${specs.map(s => `<span class="specialty-chip" style="font-size:0.71rem; padding:3px 9px;">${escapeHtml(s)}</span>`).join("")}</div>` : ""}
-              <p style="font-size:0.75rem; color:var(--text-soft); font-weight:600; margin-top:10px;">📦 ${adsCount} anúncio(s)${isPro ? ` • 📰 ${postsCount} post(s)` : ""}${igUrl ? " • 📸 Instagram" : ""}</p>
+              <p style="font-size:0.75rem; color:var(--text-soft); font-weight:600; margin-top:10px;">📦 ${adsCount} anúncio(s)${isPro ? ` • 📸 ${galleryCount} foto(s) • 📰 ${postsCount} post(s)` : ""}</p>
+              ${isPro && (igUrl || webUrl || gUrl || catUrl) ? `
+                <div class="dir-social-links">
+                  ${igUrl ? `<a href="${escapeHtml(igUrl)}" target="_blank" rel="noopener noreferrer" class="dir-social-pill">📸 Instagram</a>` : ""}
+                  ${webUrl ? `<a href="${escapeHtml(webUrl)}" target="_blank" rel="noopener noreferrer" class="dir-social-pill">🌐 Site</a>` : ""}
+                  ${gUrl ? `<a href="${escapeHtml(gUrl)}" target="_blank" rel="noopener noreferrer" class="dir-social-pill">🔎 Google</a>` : ""}
+                  ${catUrl ? `<a href="${escapeHtml(catUrl)}" target="_blank" rel="noopener noreferrer" class="dir-social-pill">📋 Catálogo</a>` : ""}
+                </div>` : ""}
               <div style="margin-top:auto; padding-top:12px; display:flex; gap:7px;">
                 <button type="button" class="btn-admin btn-admin-primary" style="flex:1; justify-content:center; padding:9px 10px; font-size:0.8rem;" onclick="filterBySeller('${escapeHtml(u.slug)}')">Ver perfil</button>
+                ${isPro && !isMe ? `<button type="button" class="btn-mute-chip ${muted ? "is-muted" : ""}" style="padding:7px 10px;" onclick="toggleMuteProfile('${escapeHtml(u.id)}', '${escapeHtml(u.name)}')" title="${muted ? "Reativar notificações" : "Silenciar postagens"}">${muted ? "🔕" : "🔔"}</button>` : ""}
                 ${wa ? `<a href="https://wa.me/${wa}?text=${encodeURIComponent("Olá, " + u.name + "! Vi seu perfil no " + (storeConfig.siteTitle || "portal") + ".")}" target="_blank" rel="noopener noreferrer" class="btn-wa" style="width:auto; padding:8px 12px; font-size:0.8rem;" title="Chamar no WhatsApp">💬</a>` : ""}
               </div>
             </div>
@@ -4654,14 +5857,25 @@ notify pgrst, 'reload schema';`;
       const igUrl = isPro ? formatInstagramLink(prof.instagram) : "";
       const igLabel = isPro ? formatInstagramLabel(prof.instagram) : "";
       const webUrl = isPro ? safeExternalUrl(prof.website) : "";
+      const soc = isPro ? getProfileSocialLinks(prof) : {};
+      const gBizUrl = safeExternalUrl(soc.google_business || "");
+      const catalogUrl = safeExternalUrl(soc.catalog || "");
+      const fbUrl = safeExternalUrl(soc.facebook || "");
+      const ttUrl = formatTikTokLink(soc.tiktok || "");
+      const ytUrl = safeExternalUrl(soc.youtube || "");
+      const liUrl = safeExternalUrl(soc.linkedin || "");
+      const bizEmail = String(soc.business_email || "").trim();
       const specs = isPro ? parseSpecialties(prof.specialties) : [];
+      const isMuted = isProfileMuted(prof.id);
 
       const ratingStats = getProfileRatingStats(prof.id);
       const userPosts = isPro ? profilePosts.filter(p => p.profile_id === prof.id) : [];
+      const galleryPhotos = isPro ? getProfileGallery(prof) : [];
+      const aboutText = isPro ? getProfileAboutText(prof) : "";
       const userAds = products.filter(p => p.ownerId === prof.id && (p.approvalStatus === "aprovado" || isOwner || isUserAdmin()));
 
-      // Perfil pessoal não tem aba de postagens
-      if (!isPro && activeProfileTab === "postagens") activeProfileTab = "sobre";
+      // Perfil pessoal não tem aba de postagens nem galeria de fotos da empresa
+      if (!isPro && (activeProfileTab === "postagens" || activeProfileTab === "fotos")) activeProfileTab = "sobre";
 
       const waMsg = encodeURIComponent(`Olá, ${prof.name}! Vi seu perfil no ${storeConfig.siteTitle || "portal"} e gostaria de conversar.`);
 
@@ -4678,6 +5892,11 @@ notify pgrst, 'reload schema';`;
             <div class="stat-box"><div class="stat-num">${ratingStats.count}</div><div class="stat-lbl">Avaliações</div></div>
             <div class="stat-box"><div class="stat-num">${ratingStats.count ? ratingStats.avg.toFixed(1).replace(".", ",") + " ★" : "—"}</div><div class="stat-lbl">Nota média</div></div>
           </div>
+          ${isOwner && isPro && !prof.availability ? `
+            <div class="profile-upgrade-banner" style="background:#fffbeb; border-color:#fcd34d; color:#92400e;">
+              <span><strong>🕐 Horário de funcionamento obrigatório:</strong> informe os dias e horários em que você atende para deixar seu perfil completo.</span>
+              <button type="button" class="btn-admin btn-admin-amber" onclick="openAccountModal(); switchAccountTab('profile'); setTimeout(() => { const el = document.getElementById('prof-availability'); if (el) el.focus(); }, 100);">Informar horário</button>
+            </div>` : ""}
           ${isOwner && !isPro ? `
             <div class="profile-upgrade-banner">
               <span><strong>Perfil Pessoal ativo:</strong> focado em desapegos, doações e avaliações (sem postagens nem Instagram). Para ter um perfil Profissional / Empresa separado, crie outra conta com um <strong>e-mail diferente</strong>.</span>
@@ -4687,11 +5906,26 @@ notify pgrst, 'reload schema';`;
               <div class="profile-card">
                 <h3>📝 ${isPro ? "Bio &amp; Sobre o Serviço" : "Bio"}</h3>
                 ${prof.bio ? `<p style="font-size:0.93rem; color:var(--text); font-weight:600; margin-bottom:10px; white-space:pre-line;">${escapeHtml(prof.bio)}</p>` : ""}
-                ${isPro && prof.about_service
-                  ? `<p style="font-size:0.89rem; color:var(--text-muted); white-space:pre-line; line-height:1.65;">${escapeHtml(prof.about_service)}</p>`
+                ${isPro && aboutText
+                  ? `<p style="font-size:0.89rem; color:var(--text-muted); white-space:pre-line; line-height:1.65;">${escapeHtml(aboutText)}</p>`
                   : (!prof.bio ? `<p style="font-size:0.87rem; color:var(--text-soft);">${isOwner ? "Escreva uma bio curta em 'Editar perfil / bio' para passar confiança." : "Este membro ainda não adicionou uma bio."}</p>` : "")}
-                ${isOwner && !hasExtendedProfileSchema ? `<p class="pix-warning" style="margin-top:10px;">⚠️ Para liberar bio completa, capa e especialidades, o administrador precisa rodar o SQL de atualização no Supabase.</p>` : ""}
+                ${isOwner && !hasExtendedProfileSchema ? `<p class="pix-warning" style="margin-top:10px;">⚠️ Para liberar bio completa, capa, galeria e especialidades, o administrador precisa rodar o SQL de atualização no Supabase.</p>` : ""}
               </div>
+
+              ${isPro && galleryPhotos.length ? `
+                <div class="profile-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                    <h3 style="margin:0;">📸 Fotos da empresa</h3>
+                    <button type="button" class="btn-details-link" onclick="selectProfileTab('fotos')">Ver todas (${galleryPhotos.length}) →</button>
+                  </div>
+                  <div class="profile-gallery-preview">
+                    ${galleryPhotos.slice(0, 6).map((src, i) => `
+                      <div class="profile-gallery-item" onclick="${i === 5 && galleryPhotos.length > 6 ? "selectProfileTab('fotos')" : `openProfileGalleryLightbox('${escapeHtml(prof.id)}', ${i})`}">
+                        <img src="${escapeHtml(src)}" alt="Foto ${i + 1}" loading="lazy" />
+                        ${i === 5 && galleryPhotos.length > 6 ? `<div class="profile-gallery-more-overlay">+${galleryPhotos.length - 5}</div>` : ""}
+                      </div>`).join("")}
+                  </div>
+                </div>` : ""}
 
               ${specs.length ? `
                 <div class="profile-card">
@@ -4738,9 +5972,16 @@ notify pgrst, 'reload schema';`;
                         </div>
                       </div></div>`;
                   })()}
-                  ${prof.availability ? `<div class="contact-item"><span>🕐</span><div><strong>Atendimento:</strong><br>${escapeHtml(prof.availability)}</div></div>` : ""}
+                  ${isPro && prof.availability ? `<div class="contact-item"><span>🕐</span><div><strong>Horário de funcionamento:</strong><br>${escapeHtml(prof.availability)}</div></div>` : ""}
                   ${igUrl ? `<div class="contact-item"><span>📸</span><div><strong>Instagram:</strong><br><a href="${escapeHtml(igUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(igLabel)}</a></div></div>` : ""}
                   ${webUrl ? `<div class="contact-item"><span>🌐</span><div><strong>Site / Portfólio:</strong><br><a href="${escapeHtml(webUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(webUrl.replace(/^https?:\/\//, ""))}</a></div></div>` : ""}
+                  ${gBizUrl ? `<div class="contact-item"><span>🔎</span><div><strong>Google Empresas:</strong><br><a href="${escapeHtml(gBizUrl)}" target="_blank" rel="noopener noreferrer">Abrir ficha no Google</a></div></div>` : ""}
+                  ${catalogUrl ? `<div class="contact-item"><span>📋</span><div><strong>Cardápio / Catálogo:</strong><br><a href="${escapeHtml(catalogUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(catalogUrl.replace(/^https?:\/\//, ""))}</a></div></div>` : ""}
+                  ${fbUrl ? `<div class="contact-item"><span>📘</span><div><strong>Facebook:</strong><br><a href="${escapeHtml(fbUrl)}" target="_blank" rel="noopener noreferrer">Abrir Facebook</a></div></div>` : ""}
+                  ${ttUrl ? `<div class="contact-item"><span>🎵</span><div><strong>TikTok:</strong><br><a href="${escapeHtml(ttUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(soc.tiktok)}</a></div></div>` : ""}
+                  ${ytUrl ? `<div class="contact-item"><span>▶️</span><div><strong>YouTube:</strong><br><a href="${escapeHtml(ytUrl)}" target="_blank" rel="noopener noreferrer">Abrir canal</a></div></div>` : ""}
+                  ${liUrl ? `<div class="contact-item"><span>💼</span><div><strong>LinkedIn:</strong><br><a href="${escapeHtml(liUrl)}" target="_blank" rel="noopener noreferrer">Abrir LinkedIn</a></div></div>` : ""}
+                  ${bizEmail ? `<div class="contact-item"><span>✉️</span><div><strong>E-mail comercial:</strong><br><a href="mailto:${escapeHtml(bizEmail)}">${escapeHtml(bizEmail)}</a></div></div>` : ""}
                   <div class="contact-item"><span>📅</span><div><strong>Na comunidade desde:</strong><br>${escapeHtml(formatDatePtBr(prof.created_at) || "—")}</div></div>
                 </div>
                 ${wa ? `<a href="https://wa.me/${wa}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="btn-wa" style="margin-top:14px;">💬 Falar com ${escapeHtml(prof.name.split(" ")[0])}</a>` : ""}
@@ -4757,6 +5998,22 @@ notify pgrst, 'reload schema';`;
             </div>
           </div>
         `;
+      } else if (activeProfileTab === "fotos") {
+        const manageHtml = isOwner ? `
+          <div class="composer-card" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+            <div>
+              <strong style="font-size:0.92rem;">📸 Galeria fixa de fotos da empresa (${galleryPhotos.length}/${MAX_PROFILE_GALLERY_PHOTOS})</strong>
+              <p style="font-size:0.78rem; color:var(--text-soft);">Mostre fachada, espaço, equipe ou portfólio fixo — estas fotos ficam no perfil e são separadas das postagens do feed.</p>
+            </div>
+            <button type="button" class="btn-admin btn-admin-primary" style="padding:9px 15px; font-size:0.82rem;" onclick="openAccountGallery()">+ Gerenciar fotos</button>
+          </div>` : "";
+        const gridHtml = galleryPhotos.length
+          ? `<div class="profile-gallery-grid">${galleryPhotos.map((src, i) => `
+              <div class="profile-gallery-item" onclick="openProfileGalleryLightbox('${escapeHtml(prof.id)}', ${i})">
+                <img src="${escapeHtml(src)}" alt="Foto ${i + 1} de ${escapeHtml(prof.name)}" loading="lazy" />
+              </div>`).join("")}</div>`
+          : `<div class="empty-state" style="padding:36px 20px;"><div style="font-size:2rem; margin-bottom:6px;">📸</div><h3>Nenhuma foto na galeria ainda</h3><p style="font-size:0.86rem; color:var(--text-soft);">${isOwner ? "Clique em '+ Gerenciar fotos' acima para adicionar fotos da sua loja, equipe ou trabalhos." : "Esta empresa ainda não adicionou fotos fixas no perfil."}</p></div>`;
+        tabContentHtml = manageHtml + gridHtml;
       } else if (activeProfileTab === "postagens") {
         const composerHtml = !hasPostsTable ? `
           <div class="info-callout" style="background:#fffbeb; border-color:#fde68a; color:#92400e;">
@@ -4891,14 +6148,23 @@ notify pgrst, 'reload schema';`;
         </div>
 
         <section class="profile-hero-card ${isPro ? "" : "is-personal"}">
-          <div class="profile-cover">${isPro && prof.cover_url ? `<img src="${escapeHtml(prof.cover_url)}" alt="Capa de ${escapeHtml(prof.name)}">` : ""}</div>
+          <div class="profile-cover" ${getCoverStyleAttr(prof.cover_url)}>${renderCoverMedia(prof.cover_url, "Capa de " + prof.name)}</div>
           <div class="profile-hero-body">
             <div class="profile-hero-top">
               <div class="avatar-xl">${renderAvatarInner(prof.name, prof.avatar_url)}</div>
               <div class="profile-hero-actions">
                 ${wa ? `<a href="https://wa.me/${wa}?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="btn-wa" style="width:auto; padding:9px 15px; font-size:0.83rem;">💬 WhatsApp</a>` : ""}
                 ${phoneFmt ? `<button type="button" class="btn-header" style="padding:8px 12px; font-size:0.82rem;" onclick="copyPhoneNumber('${escapeHtml(prof.whatsapp)}')">📋 ${escapeHtml(phoneFmt)}</button>` : ""}
+                ${webUrl ? `<a href="${escapeHtml(webUrl)}" target="_blank" rel="noopener noreferrer" class="btn-header" style="text-decoration:none; padding:8px 12px; font-size:0.82rem;">🌐 Site</a>` : ""}
                 ${igUrl ? `<a href="${escapeHtml(igUrl)}" target="_blank" rel="noopener noreferrer" class="btn-header" style="text-decoration:none; padding:8px 12px; font-size:0.82rem;">📸 Instagram</a>` : ""}
+                ${(() => {
+                  const pLoc = getEffectiveProfileLocation(prof);
+                  const mInfo = buildLocationMapsInfo(pLoc);
+                  return isPro && pLoc.hasPhysical && mInfo.url ? `<a href="${escapeHtml(mInfo.url)}" target="_blank" rel="noopener noreferrer" class="btn-header" style="text-decoration:none; padding:8px 12px; font-size:0.82rem;">🗺️ Rotas</a>` : "";
+                })()}
+                ${catalogUrl ? `<a href="${escapeHtml(catalogUrl)}" target="_blank" rel="noopener noreferrer" class="btn-header" style="text-decoration:none; padding:8px 12px; font-size:0.82rem;">📋 Catálogo</a>` : ""}
+                ${gBizUrl ? `<a href="${escapeHtml(gBizUrl)}" target="_blank" rel="noopener noreferrer" class="btn-header" style="text-decoration:none; padding:8px 12px; font-size:0.82rem;">🔎 Google</a>` : ""}
+                ${isPro && !isOwner ? `<button type="button" class="btn-mute-chip ${isMuted ? "is-muted" : ""}" onclick="toggleMuteProfile('${escapeHtml(prof.id)}', '${escapeHtml(prof.name)}')">${isMuted ? "🔕 Silenciado" : "🔔 Silenciar"}</button>` : ""}
                 ${isOwner ? `<button type="button" class="btn-admin btn-admin-primary" style="padding:9px 14px; font-size:0.82rem;" onclick="openAccountModal(); switchAccountTab('profile');">✏️ Editar perfil / bio</button>` : ""}
                 ${canManagePosts && hasPostsTable ? `<button type="button" class="btn-header" style="padding:8px 12px; font-size:0.82rem;" onclick="openPostModal(null)">+ Postar</button>` : ""}
               </div>
@@ -4930,6 +6196,7 @@ notify pgrst, 'reload schema';`;
 
           <div class="profile-inner-tabs">
             <button type="button" class="prof-tab-btn ${activeProfileTab === "sobre" ? "active" : ""}" onclick="selectProfileTab('sobre')">📝 Sobre &amp; Bio</button>
+            ${isPro ? `<button type="button" class="prof-tab-btn ${activeProfileTab === "fotos" ? "active" : ""}" onclick="selectProfileTab('fotos')">📸 Fotos <span class="prof-tab-cnt">${galleryPhotos.length}</span></button>` : ""}
             ${isPro ? `<button type="button" class="prof-tab-btn ${activeProfileTab === "postagens" ? "active" : ""}" onclick="selectProfileTab('postagens')">📰 Postagens <span class="prof-tab-cnt">${userPosts.length}</span></button>` : ""}
             <button type="button" class="prof-tab-btn ${activeProfileTab === "avaliacoes" ? "active" : ""}" onclick="selectProfileTab('avaliacoes')">⭐ Avaliações <span class="prof-tab-cnt">${ratingStats.count}</span></button>
             <button type="button" class="prof-tab-btn ${activeProfileTab === "anuncios" ? "active" : ""}" onclick="selectProfileTab('anuncios')">📦 Anúncios <span class="prof-tab-cnt">${userAds.length}</span></button>
@@ -4992,11 +6259,13 @@ notify pgrst, 'reload schema';`;
                 <span class="post-date">${showAuthorLink && prof.headline ? escapeHtml(prof.headline) + " • " : ""}${escapeHtml(formatDatePtBr(post.created_at, true))}</span>
               </div>
             </div>
-            ${showActions && canEdit ? `
-              <div style="display:flex; gap:5px;">
+            <div style="display:flex; gap:5px; align-items:center;">
+              ${showAuthorLink && (!currentUser || currentUser.id !== post.profile_id) ? `<button type="button" class="btn-share" style="padding:3px 7px;" onclick="toggleMuteProfile('${escapeHtml(post.profile_id)}', '${escapeHtml(prof.name)}')" title="${isProfileMuted(post.profile_id) ? "Reativar alertas deste perfil" : "Silenciar alertas deste perfil"}">${isProfileMuted(post.profile_id) ? "🔕" : "🔔"}</button>` : ""}
+              ${showActions && canEdit ? `
                 <button type="button" class="btn-card-edit bce-indigo" onclick="openPostModal('${escapeHtml(post.id)}')">✏️ Editar</button>
                 <button type="button" class="btn-card-edit bce-rose" onclick="confirmDeletePost('${escapeHtml(post.id)}')">🗑️</button>
-              </div>` : ""}
+              ` : ""}
+            </div>
           </div>
           ${post.title ? `<h4 class="post-title">${escapeHtml(post.title)}</h4>` : ""}
           <p class="post-text">${escapeHtml(post.content)}</p>
@@ -5506,6 +6775,47 @@ notify pgrst, 'reload schema';`;
             <span class="cat-count">${count}</span>
           </button>`;
       }).join("") + adminPill;
+      requestAnimationFrame(() => updateCategoryScrollControls());
+    }
+
+    function updateCategoryScrollControls() {
+      const wrap = document.getElementById("category-tabs-wrap");
+      const el = document.getElementById("category-tabs");
+      const leftBtn = document.getElementById("cat-scroll-left");
+      const rightBtn = document.getElementById("cat-scroll-right");
+      const expBtn = document.getElementById("cat-expand-btn");
+      if (!wrap || !el || !leftBtn || !rightBtn || !expBtn) return;
+
+      wrap.classList.toggle("is-expanded", categoriesExpanded);
+      expBtn.setAttribute("aria-expanded", categoriesExpanded ? "true" : "false");
+      expBtn.textContent = categoriesExpanded ? "Recolher ▴" : "Ver todas ▾";
+
+      if (categoriesExpanded) {
+        leftBtn.classList.add("hidden");
+        rightBtn.classList.add("hidden");
+        expBtn.classList.remove("hidden");
+        return;
+      }
+
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      const hasOverflow = maxScroll > 6;
+      leftBtn.classList.toggle("hidden", !hasOverflow || el.scrollLeft <= 4);
+      rightBtn.classList.toggle("hidden", !hasOverflow || el.scrollLeft >= maxScroll - 4);
+      expBtn.classList.toggle("hidden", !hasOverflow);
+    }
+
+    function scrollCategoryTabs(dir) {
+      const el = document.getElementById("category-tabs");
+      if (!el) return;
+      const step = Math.max(220, Math.round(el.clientWidth * 0.65));
+      el.scrollBy({ left: dir * step, behavior: "smooth" });
+      setTimeout(updateCategoryScrollControls, 220);
+      setTimeout(updateCategoryScrollControls, 450);
+    }
+
+    function toggleCategoryTabsExpand() {
+      categoriesExpanded = !categoriesExpanded;
+      updateCategoryScrollControls();
     }
 
     function getFilteredProducts() {
@@ -5639,12 +6949,12 @@ notify pgrst, 'reload schema';`;
             : `<span class="btn-wa disabled">Sem WhatsApp cadastrado</span>`;
         } else {
           if (product.donationType === "caixinha") {
-            priceBlock = `<span class="price-current is-free">${product.goalAmount > 0 ? "Meta: " + formatBRL(product.goalAmount) : "💛 Campanha"}</span>`;
+            priceBlock = renderVakinhaProgressHtml(product);
             actionsHtml = `
-              <div class="pix-warning">⚠️ Apoio direto ao responsável (sem intermediação do portal).</div>
+              <div class="pix-warning">⚠️ Pix direto ao responsável. Após doar, envie o comprovante para o Admin confirmar na meta.</div>
               ${product.pixKey ? `<button type="button" class="btn-pix" onclick="copyPixKey('${escapeHtml(product.pixKey)}')">📋 Copiar chave Pix</button>` : ""}
-              ${product.campaignUrl ? `<a href="${escapeHtml(product.campaignUrl)}" target="_blank" rel="noopener noreferrer" class="btn-add-cart" style="text-align:center; text-decoration:none;">🔗 Abrir link da vaquinha</a>` : ""}
-              ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-wa">💬 Falar com ${escapeHtml(firstName)}</a>` : ""}`;
+              ${!isSold ? `<button type="button" class="btn-wa" onclick="openDonationReceiptModal('${escapeHtml(product.id)}')">🧾 Já fiz o Pix — Enviar comprovante</button>` : `<span class="btn-wa disabled">Campanha encerrada</span>`}
+              ${product.campaignUrl ? `<a href="${escapeHtml(product.campaignUrl)}" target="_blank" rel="noopener noreferrer" class="btn-add-cart" style="text-align:center; text-decoration:none;">🔗 Abrir link da vaquinha</a>` : ""}`;
           } else {
             priceBlock = `<span class="price-current is-free">🎁 Grátis / Doação</span>`;
             actionsHtml = isSold
@@ -5666,6 +6976,7 @@ notify pgrst, 'reload schema';`;
                   ${hasPromo && !isSold ? `<span class="badge-promo">-${product.discountPercent}% OFF</span>` : ""}
                 </div>
               </div>
+              ${product.section === "desapego" && product.quantity ? `<span class="qty-bubble" title="Quantidade disponível: ${product.quantity}">${product.quantity}</span>` : ""}
               ${isSold ? `<div class="sold-overlay"><span class="sold-stamp">${product.section === "doacoes" ? "ENCERRADO" : "INDISPONÍVEL"}</span></div>` : ""}
             </div>
 
@@ -5695,7 +7006,7 @@ notify pgrst, 'reload schema';`;
               </button>
 
               <h3 class="card-title" onclick="openDetailsModal('${product.codigo}')">${escapeHtml(product.title)}</h3>
-              ${product.section === "desapego" && product.allowCartDiscount && ((Number(storeConfig.tier2Discount) || 0) > 0 || (Number(storeConfig.tier3Discount) || 0) > 0) ? `<span class="cart-disc-badge">🏷️ Aceita desc. na sacola</span>` : ""}
+              ${product.section === "desapego" && ((Number(storeConfig.tier2Discount) || 0) > 0 || (Number(storeConfig.tier3Discount) || 0) > 0) ? (product.allowCartDiscount ? `<span class="cart-disc-badge">🏷️ Aceita desc. na sacola</span>` : `<span class="cart-disc-badge is-off">Sem desc. na sacola</span>`) : ""}
               ${product.section === "alimentos" && product.priceLabel ? `<span class="food-info-line">🕒 ${escapeHtml(product.priceLabel)}</span>` : ""}
               ${(() => {
                 const isProOwner = isProfessionalProfile({ account_type: product.ownerAccountType });
@@ -5771,7 +7082,7 @@ notify pgrst, 'reload schema';`;
     // =========================================================================
     // NAVEGAÇÃO, FILTROS & DEEP-LINK
     // =========================================================================
-    function selectSection(sec) { activeSellerSlug = ""; activeSection = sec; activeCategory = "Todos"; activeNeighborhoodFilter = "all"; visibleProductsLimit = PAGE_SIZE; renderAll(); }
+    function selectSection(sec) { activeSellerSlug = ""; activeSection = sec; activeCategory = "Todos"; activeNeighborhoodFilter = "all"; visibleProductsLimit = PAGE_SIZE; categoriesExpanded = false; const ct = document.getElementById("category-tabs"); if (ct) ct.scrollLeft = 0; renderAll(); }
     function selectCategory(cat) { activeCategory = cat; visibleProductsLimit = PAGE_SIZE; renderCategories(); renderProducts(); }
     function handleSearch(val) {
       searchQuery = val;
@@ -5848,7 +7159,7 @@ notify pgrst, 'reload schema';`;
       const tabParam = urlParams.get("tab");
       if (vendSlug) {
         activeSellerSlug = slugify(vendSlug);
-        if (["sobre", "postagens", "avaliacoes", "anuncios"].includes(tabParam)) activeProfileTab = tabParam;
+        if (["sobre", "fotos", "postagens", "avaliacoes", "anuncios"].includes(tabParam)) activeProfileTab = tabParam;
         renderAll();
       }
       const itemSlug = urlParams.get("item");
@@ -5921,7 +7232,7 @@ notify pgrst, 'reload schema';`;
       }
 
       if (mode === "signup") selectSignupAccountType(document.getElementById("auth-account-type").value || "personal");
-      else { const lw = document.getElementById("auth-pro-location-wrap"); if (lw) lw.classList.add("hidden"); const pn = document.getElementById("auth-personal-loc-wrap"); if (pn) pn.classList.add("hidden"); }
+      else { const hw = document.getElementById("auth-pro-hours-wrap"); if (hw) hw.classList.add("hidden"); const av = document.getElementById("auth-availability"); if (av) av.required = false; const lw = document.getElementById("auth-pro-location-wrap"); if (lw) lw.classList.add("hidden"); const sw = document.getElementById("auth-pro-social-wrap"); if (sw) sw.classList.add("hidden"); const pn = document.getElementById("auth-personal-loc-wrap"); if (pn) pn.classList.add("hidden"); }
       const btn = document.getElementById("auth-submit-btn");
       if (btn) {
         btn.textContent = isForgot
@@ -6047,7 +7358,14 @@ notify pgrst, 'reload schema';`;
 
           const accountType = normalizeAccountType(document.getElementById("auth-account-type").value);
           const isProSignup = isProfessionalProfile({ account_type: accountType });
+          const availabilitySignup = isProSignup ? String((document.getElementById("auth-availability") || {}).value || "").trim() : "";
           if (isProSignup) {
+            if (!availabilitySignup) {
+              showToast("Informe o horário de funcionamento da empresa/serviço (obrigatório).", "error");
+              const avEl = document.getElementById("auth-availability");
+              if (avEl) avEl.focus();
+              return;
+            }
             const locCheck = validatePhysicalLocation("auth", "da loja/empresa");
             if (!locCheck.ok) { showToast(locCheck.message, "error"); return; }
           }
@@ -6060,18 +7378,60 @@ notify pgrst, 'reload schema';`;
                 mapsLabel: document.getElementById("auth-maps-label").value
               })
             : encodeLocationField({ region: document.getElementById("auth-personal-neighborhood").value, hasPhysical: false });
+          const igSignup = isProSignup ? String((document.getElementById("auth-instagram") || {}).value || "").trim() : "";
+          const webSignup = isProSignup ? String((document.getElementById("auth-website") || {}).value || "").trim() : "";
+          const socSignup = isProSignup ? readSocialInputs("auth") : {};
+          const aboutSignup = Object.keys(socSignup).length ? encodeAboutAndGallery("", [], socSignup) : "";
+          const allowNotifs = Boolean((document.getElementById("auth-allow-notifs") || {}).checked);
+          notifPrefs.enabled = allowNotifs;
+          notifPrefs.favsCart = allowNotifs;
+          notifPrefs.posts = allowNotifs;
+          saveNotifPrefs();
+
           const { data, error } = await sb.auth.signUp({
             email,
             password,
-            options: { data: { name, whatsapp: wa, neighborhood: neigh, account_type: accountType } }
+            options: {
+              data: {
+                name,
+                whatsapp: wa,
+                neighborhood: neigh,
+                account_type: accountType,
+                availability: availabilitySignup,
+                instagram: igSignup,
+                website: webSignup,
+                about_service: aboutSignup
+              }
+            }
           });
           if (error) throw error;
 
+          if (allowNotifs && typeof Notification !== "undefined" && Notification.permission === "default") {
+            requestBrowserNotifPermission();
+          }
+
           if (data.session) {
             authSession = data.session;
-            await ensureUserProfile(data.user, { name, whatsapp: wa, neighborhood: neigh, account_type: accountType });
-            if (hasAccountTypeColumn) {
-              await sb.from("profiles").update({ account_type: accountType }).eq("id", data.user.id);
+            await ensureUserProfile(data.user, {
+              name,
+              whatsapp: wa,
+              neighborhood: neigh,
+              account_type: accountType,
+              availability: availabilitySignup,
+              instagram: igSignup,
+              website: webSignup,
+              about_service: aboutSignup
+            });
+            const postPatch = {};
+            if (hasAccountTypeColumn) postPatch.account_type = accountType;
+            if (hasExtendedProfileSchema) {
+              if (availabilitySignup) postPatch.availability = availabilitySignup;
+              if (igSignup) postPatch.instagram = igSignup;
+              if (webSignup) postPatch.website = webSignup;
+              if (aboutSignup) postPatch.about_service = aboutSignup;
+            }
+            if (Object.keys(postPatch).length) {
+              await sb.from("profiles").update(postPatch).eq("id", data.user.id);
             }
             closeAuthModal();
             await refreshFromCloud(false);
@@ -6114,15 +7474,18 @@ notify pgrst, 'reload schema';`;
       pendingAvatarRemoved = false;
       pendingCoverBlob = null;
       pendingCoverRemoved = false;
+      const curCover = String(currentUser.cover_url || "").trim();
+      pendingCoverPreset = curCover.startsWith("preset:") ? curCover : "";
       document.getElementById("account-modal-avatar").innerHTML = renderAvatarInner(currentUser.name, currentUser.avatar_url);
       document.getElementById("account-modal-title").textContent = currentUser.name;
       const myLoc = getEffectiveProfileLocation(currentUser);
       const myTypeLabel = isProfessionalProfile(currentUser) ? (myLoc.region || "Profissional") : (myLoc.region ? "Pessoal • " + myLoc.region : "Perfil Pessoal");
       document.getElementById("account-modal-sub").textContent = `${myTypeLabel} • ?vendedor=${currentUser.slug}${currentUser.verified ? " • ✓ Verificado" : ""}${currentUser.role === "admin" ? " • 🛡️ Admin" : ""}`;
 
-      document.getElementById("prof-avatar-preview").innerHTML = renderAvatarInner(currentUser.name, currentUser.avatar_url);
-      const coverPrev = document.getElementById("prof-cover-preview");
-      coverPrev.innerHTML = currentUser.cover_url ? `<img src="${escapeHtml(currentUser.cover_url)}" alt="Capa">` : "Capa verde padrão";
+      const avHtml = renderAvatarInner(currentUser.name, currentUser.avatar_url);
+      document.getElementById("prof-avatar-preview").innerHTML = avHtml;
+      renderCoverPreviewBox(curCover, avHtml);
+      renderCoverPresetsGrid(curCover.startsWith("preset:") ? curCover.slice(7) : (curCover ? "" : "default"));
 
       const accType = normalizeAccountType(currentUser.account_type);
       document.getElementById("prof-account-type").value = accType;
@@ -6141,10 +7504,13 @@ notify pgrst, 'reload schema';`;
       document.getElementById("prof-headline").value = currentUser.headline || "";
       document.getElementById("prof-availability").value = currentUser.availability || "";
       document.getElementById("prof-bio").value = currentUser.bio || "";
-      document.getElementById("prof-about-service").value = currentUser.about_service || "";
+      document.getElementById("prof-about-service").value = getProfileAboutText(currentUser);
+      pendingGalleryPhotos = getProfileGallery(currentUser).map(url => ({ url, blob: null }));
+      renderProfileGalleryEdit();
       document.getElementById("prof-specialties").value = currentUser.specialties || "";
       document.getElementById("prof-instagram").value = currentUser.instagram || "";
       document.getElementById("prof-website").value = currentUser.website || "";
+      fillSocialInputs("prof", getProfileSocialLinks(currentUser));
       renderMyListings();
       switchAccountTab("listings");
       document.getElementById("account-modal").classList.remove("hidden");
@@ -6257,18 +7623,24 @@ notify pgrst, 'reload schema';`;
       try {
         pendingCoverBlob = await compressImageToBlob(file, 1280, 0.8);
         pendingCoverRemoved = false;
+        pendingCoverPreset = "";
         const previewUrl = URL.createObjectURL(pendingCoverBlob);
-        document.getElementById("prof-cover-preview").innerHTML = `<img src="${previewUrl}" alt="Preview capa">`;
-        showToast("Capa pronta! Clique em 'Salvar perfil completo'.", "success");
+        const avPrev = document.getElementById("prof-avatar-preview");
+        renderCoverPreviewBox(previewUrl, avPrev ? avPrev.innerHTML : "");
+        renderCoverPresetsGrid("");
+        showToast("Fundo pronto! Clique em 'Salvar perfil completo'.", "success");
       } catch (e) { showToast("Erro ao processar capa.", "error"); }
       event.target.value = "";
     }
 
     function removeMyCover() {
       pendingCoverBlob = null;
+      pendingCoverPreset = "";
       pendingCoverRemoved = true;
-      document.getElementById("prof-cover-preview").textContent = "Capa verde padrão";
-      showToast("Capa removida — clique em 'Salvar perfil completo' para confirmar.");
+      const avPrev = document.getElementById("prof-avatar-preview");
+      renderCoverPreviewBox("", avPrev ? avPrev.innerHTML : "");
+      renderCoverPresetsGrid("default");
+      showToast("Fundo redefinido — clique em 'Salvar perfil completo' para confirmar.");
     }
 
     async function saveMyProfile(e) {
@@ -6278,6 +7650,20 @@ notify pgrst, 'reload schema';`;
       btn.disabled = true; btn.textContent = "Salvando...";
 
       try {
+        const chosenType = normalizeAccountType(document.getElementById("prof-account-type").value);
+        const isPro = isProfessionalProfile({ account_type: chosenType });
+        const availabilityVal = isPro ? String(document.getElementById("prof-availability").value || "").trim() : (currentUser.availability || "");
+        if (isPro) {
+          if (!availabilityVal) {
+            showToast("Informe o horário de funcionamento (obrigatório para perfil Profissional).", "error");
+            const avEl = document.getElementById("prof-availability");
+            if (avEl) avEl.focus();
+            return;
+          }
+          const locCheck = validatePhysicalLocation("prof", "do perfil");
+          if (!locCheck.ok) { showToast(locCheck.message, "error"); return; }
+        }
+
         let avatarUrl = currentUser.avatar_url || "";
         if (pendingAvatarRemoved) avatarUrl = "";
         if (pendingAvatarBlob) {
@@ -6286,15 +7672,22 @@ notify pgrst, 'reload schema';`;
 
         let coverUrl = currentUser.cover_url || "";
         if (pendingCoverRemoved) coverUrl = "";
+        if (pendingCoverPreset) coverUrl = pendingCoverPreset;
         if (pendingCoverBlob) {
           coverUrl = await uploadBlobToBucket("portal-photos", `${currentUser.id}/cover_${Date.now()}.jpg`, pendingCoverBlob, "image/jpeg");
         }
 
-        const chosenType = normalizeAccountType(document.getElementById("prof-account-type").value);
-        const isPro = isProfessionalProfile({ account_type: chosenType });
+        const uploadedGalleryUrls = [];
         if (isPro) {
-          const locCheck = validatePhysicalLocation("prof", "do perfil");
-          if (!locCheck.ok) { showToast(locCheck.message, "error"); return; }
+          for (let i = 0; i < pendingGalleryPhotos.length; i++) {
+            const item = pendingGalleryPhotos[i];
+            if (item.blob) {
+              const path = `${currentUser.id}/gallery/gal_${Date.now()}_${i}.jpg`;
+              uploadedGalleryUrls.push(await uploadBlobToBucket("portal-photos", path, item.blob, "image/jpeg"));
+            } else {
+              uploadedGalleryUrls.push(item.url);
+            }
+          }
         }
         const encodedNeigh = isPro
           ? encodeLocationField({
@@ -6318,12 +7711,12 @@ notify pgrst, 'reload schema';`;
           ...basePayload,
           account_type: chosenType,
           headline: isPro ? document.getElementById("prof-headline").value.trim() : (currentUser.headline || ""),
-          availability: isPro ? document.getElementById("prof-availability").value.trim() : (currentUser.availability || ""),
-          about_service: isPro ? document.getElementById("prof-about-service").value.trim() : (currentUser.about_service || ""),
+          availability: availabilityVal,
+          about_service: isPro ? encodeAboutAndGallery(document.getElementById("prof-about-service").value, uploadedGalleryUrls, readSocialInputs("prof")) : (currentUser.about_service || ""),
           specialties: isPro ? document.getElementById("prof-specialties").value.trim() : (currentUser.specialties || ""),
           instagram: isPro ? document.getElementById("prof-instagram").value.trim() : "",
           website: isPro ? document.getElementById("prof-website").value.trim() : (currentUser.website || ""),
-          cover_url: isPro ? coverUrl : (currentUser.cover_url || "")
+          cover_url: coverUrl
         };
 
         let missingSqlHint = "";
@@ -6371,18 +7764,25 @@ notify pgrst, 'reload schema';`;
         box.innerHTML = `<p style="color:var(--text-soft); font-size:0.86rem; padding:18px 0;">Você ainda não publicou nenhum anúncio.</p>`;
         return;
       }
+      const adminWa = getAdminWhatsApp();
+      const basePortalUrl = window.location.origin + window.location.pathname;
       box.innerHTML = mine.map(p => {
+        const isProSpecial = requiresProAdminApproval(currentUser, p.section);
+        const secMeta = SECTION_META[p.section] || SECTION_META.desapego;
         const apprBadge = p.approvalStatus === "aprovado"
           ? `<span class="verified-chip">✅ No ar</span>`
           : p.approvalStatus === "pendente"
-            ? `<span class="badge-pending-top">⏳ Aguardando aprovação</span>`
+            ? (isProSpecial
+                ? `<span class="badge-pending-top" style="background:#7c3aed;">🔐 Aguardando autorização do Admin</span>`
+                : `<span class="badge-pending-top">⏳ Aguardando aprovação</span>`)
             : `<span class="badge-promo">❌ Recusado</span>`;
+        const pingMsg = encodeURIComponent(`Olá! Sou ${currentUser.name} (perfil Profissional) e solicitei autorização para publicar o anúncio *${p.title}* (${p.codigo}) na aba *${secMeta.label}* do ${storeConfig.siteTitle || "portal"}. Pode revisar na fila de aprovação? ${basePortalUrl}`);
         return `
           <div class="queue-card">
             <div class="queue-top">
               ${p.photos.length ? `<img class="queue-thumb" src="${p.photos[0]}" alt="">` : ""}
               <div style="flex:1; min-width:180px;">
-                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:4px;">${apprBadge}<span class="badge-cat">${escapeHtml(p.section)} • ${escapeHtml(p.category)}</span>${p.section === "desapego" ? (p.allowCartDiscount ? `<span class="cart-item-disc-tag yes" style="margin:0;">🏷️ Desc. sacola: Sim</span>` : `<span class="cart-item-disc-tag no" style="margin:0;">Desc. sacola: Não</span>`) : ""}</div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:4px;">${apprBadge}<span class="badge-cat">${secMeta.emoji} ${escapeHtml(secMeta.label)} • ${escapeHtml(p.category)}</span>${p.section === "desapego" ? (p.allowCartDiscount ? `<span class="cart-item-disc-tag yes" style="margin:0;">🏷️ Desc. sacola: Sim</span>` : `<span class="cart-item-disc-tag no" style="margin:0;">Desc. sacola: Não</span>`) : ""}</div>
                 <strong>${escapeHtml(p.title)}</strong>
                 ${p.rejectionReason ? `<p style="font-size:0.78rem; color:#be123c; margin-top:3px;">Motivo: ${escapeHtml(p.rejectionReason)}</p>` : ""}
               </div>
@@ -6390,11 +7790,20 @@ notify pgrst, 'reload schema';`;
             <div class="queue-actions">
               <button type="button" class="btn-card-edit bce-indigo" onclick="closeAccountModal(); openProductModal('${p.id}', false, false);">✏️ Editar</button>
               ${p.approvalStatus === "aprovado" ? `
-                <select class="input-control" style="width:auto; padding:5px 9px; font-size:0.77rem;" onchange="updateInlineField('${p.id}', 'status', this.value)">
+                <select class="input-control" style="width:auto; padding:5px 9px; font-size:0.77rem;" onchange="updateInlineField('${p.id}', 'status', this.value)" title="Alterar status">
                   <option value="disponivel" ${p.status === "disponivel" ? "selected" : ""}>Disponível</option>
                   <option value="reservado" ${p.status === "reservado" ? "selected" : ""}>Reservado</option>
                   <option value="vendido" ${p.status === "vendido" ? "selected" : ""}>Vendido / Concluído</option>
                 </select>
+              ` : ""}
+              ${p.section === "desapego" ? `
+                <select class="input-control" style="width:auto; padding:5px 9px; font-size:0.77rem;" onchange="updateInlineField('${p.id}', 'price_label', this.value)" title="Desconto no carrinho/sacola">
+                  <option value="${CART_DISC_OFF_TOKEN}" ${!p.allowCartDiscount ? "selected" : ""}>Desc. sacola: Não</option>
+                  <option value="${CART_DISC_ON_TOKEN}" ${p.allowCartDiscount ? "selected" : ""}>Desc. sacola: Sim</option>
+                </select>
+              ` : ""}
+              ${p.approvalStatus === "pendente" && isProSpecial && adminWa ? `
+                <a href="https://wa.me/${adminWa}?text=${pingMsg}" target="_blank" rel="noopener noreferrer" class="btn-card-edit bce-green" style="text-decoration:none;">💬 Pedir aprovação no WhatsApp</a>
               ` : ""}
               <button type="button" class="btn-card-edit bce-rose" onclick="confirmDeleteProduct('${p.id}')">🗑️ Excluir</button>
             </div>
@@ -6420,6 +7829,7 @@ notify pgrst, 'reload schema';`;
     function switchModTab(tab) {
       modTab = tab;
       document.getElementById("mod-tab-pending").classList.toggle("active", tab === "pending");
+      document.getElementById("mod-tab-receipts").classList.toggle("active", tab === "receipts");
       document.getElementById("mod-tab-rejected").classList.toggle("active", tab === "rejected");
       document.getElementById("mod-tab-users").classList.toggle("active", tab === "users");
       renderModerationContent();
@@ -6428,9 +7838,54 @@ notify pgrst, 'reload schema';`;
     function renderModerationContent() {
       const pend = products.filter(p => p.approvalStatus === "pendente");
       const rej = products.filter(p => p.approvalStatus === "recusado");
+      const pendReceipts = donationContributions.filter(c => c.status === "pendente");
       document.getElementById("mod-pending-count").textContent = pend.length;
       document.getElementById("mod-rejected-count").textContent = rej.length;
+      const recCntEl = document.getElementById("mod-receipts-count");
+      if (recCntEl) recCntEl.textContent = pendReceipts.length;
       const box = document.getElementById("mod-content");
+
+      if (modTab === "receipts") {
+        if (!hasDonationsTable) {
+          box.innerHTML = `<div class="info-callout" style="background:#fffbeb; border-color:#fde68a; color:#92400e;">⚠️ Para gerenciar comprovantes Pix e metas estilo Vakinha, rode <strong>atualizacao_doacoes_e_admin.sql</strong> no SQL Editor do Supabase.</div>`;
+          return;
+        }
+        const others = donationContributions.filter(c => c.status !== "pendente").slice(0, 20);
+        const renderRec = (c) => {
+          const camp = products.find(p => p.id === c.listing_id);
+          const campTitle = camp ? camp.title : "Campanha removida";
+          const badge = c.status === "pendente"
+            ? `<span class="badge-pending-top">⏳ Aguardando confirmação</span>`
+            : c.status === "aprovado"
+              ? `<span class="verified-chip">✅ Confirmado na meta</span>`
+              : `<span class="badge-promo">❌ Recusado</span>`;
+          return `
+            <div class="queue-card">
+              <div class="queue-top">
+                ${c.receipt_url ? `<img class="queue-thumb" style="cursor:zoom-in;" src="${escapeHtml(c.receipt_url)}" alt="Comprovante Pix" onclick="openSingleImageLightbox('${escapeHtml(c.receipt_url)}', 'Comprovante Pix — ${escapeHtml(formatBRL(c.amount))}')" title="Clique para ampliar">` : `<div class="queue-thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.6rem;">🧾</div>`}
+                <div style="flex:1; min-width:190px;">
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:4px;">${badge}<span class="badge-cat">💛 ${escapeHtml(campTitle)}</span></div>
+                  <strong style="font-size:1.05rem; color:var(--primary);">${formatBRL(c.amount)}</strong>
+                  <p style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">👤 ${escapeHtml(c.donor_name)}${c.is_anonymous ? " <em>(exibir como anônimo)</em>" : ""} • ${escapeHtml(formatDatePtBr(c.created_at, true))}</p>
+                  ${c.message ? `<p style="font-size:0.79rem; color:var(--text-soft); margin-top:3px;">“${escapeHtml(c.message)}”</p>` : ""}
+                  ${c.rejection_reason ? `<p style="font-size:0.76rem; color:#be123c; margin-top:3px;">Motivo: ${escapeHtml(c.rejection_reason)}</p>` : ""}
+                </div>
+              </div>
+              <div class="queue-actions">
+                ${c.receipt_url ? `<button type="button" class="btn-card-edit bce-sky" onclick="openSingleImageLightbox('${escapeHtml(c.receipt_url)}', 'Comprovante Pix — ${escapeHtml(formatBRL(c.amount))}')">🔍 Ampliar comprovante</button>` : ""}
+                ${c.status === "pendente" ? `
+                  <button type="button" class="btn-admin btn-admin-success" onclick="approveDonationContribution('${escapeHtml(c.id)}')">✅ Confirmar e somar na meta</button>
+                  <button type="button" class="btn-admin btn-admin-danger" onclick="rejectDonationContributionPrompt('${escapeHtml(c.id)}')">❌ Recusar c/ motivo</button>
+                ` : ""}
+              </div>
+            </div>`;
+        };
+        box.innerHTML = (pendReceipts.length
+          ? pendReceipts.map(renderRec).join("")
+          : `<p style="text-align:center; color:var(--text-soft); padding:20px 0;">Nenhum comprovante Pix aguardando confirmação. 🎉</p>`)
+          + (others.length ? `<h4 style="font-size:0.85rem; color:var(--text-soft); margin:16px 0 8px;">Histórico recente</h4>` + others.map(renderRec).join("") : "");
+        return;
+      }
 
       if (modTab === "users") {
         box.innerHTML = profiles.map(u => `
@@ -6451,6 +7906,7 @@ notify pgrst, 'reload schema';`;
               </button>
               ${u.avatar_url ? `<button type="button" class="btn-card-edit bce-rose" onclick="adminRemoveUserAvatar('${u.id}')">Remover foto</button>` : ""}
               <button type="button" class="btn-card-edit bce-indigo" onclick="closeModerationModal(); filterBySeller('${escapeHtml(u.slug)}');">Ver perfil</button>
+              ${currentUser && u.id !== currentUser.id ? `<button type="button" class="btn-card-edit bce-rose" onclick="confirmAdminDeleteProfile('${u.id}')">🗑️ Excluir perfil</button>` : ""}
             </div>
           </div>`).join("");
         return;
@@ -6467,8 +7923,9 @@ notify pgrst, 'reload schema';`;
             ${p.photos.length ? `<img class="queue-thumb" src="${p.photos[0]}" alt="">` : `<div class="queue-thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.8rem;">${(SECTION_META[p.section] || SECTION_META.desapego).emoji}</div>`}
             <div style="flex:1; min-width:200px;">
               <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
-                <span class="badge-cat">${escapeHtml(p.section.toUpperCase())} • ${escapeHtml(p.category)}</span>
+                <span class="badge-cat">${escapeHtml((SECTION_META[p.section] ? SECTION_META[p.section].emoji + " " + SECTION_META[p.section].label : p.section.toUpperCase()))} • ${escapeHtml(p.category)}</span>
                 <span class="badge-cat">👤 ${escapeHtml(p.ownerName)} (${escapeHtml(formatBrPhone(p.ownerWhatsapp) || "sem nº")})</span>
+                ${isProfessionalProfile({ account_type: p.ownerAccountType }) && (p.section === "desapego" || p.section === "doacoes") ? `<span class="badge-pending-top" style="background:#7c3aed;">🔐 Profissional pedindo autorização</span>` : ""}
               </div>
               <h4 style="font-size:0.96rem;">${escapeHtml(p.title)}</h4>
               <p style="font-size:0.8rem; color:var(--text-muted); margin-top:4px; white-space:pre-line;">${escapeHtml(p.description)}</p>
@@ -6666,7 +8123,8 @@ notify pgrst, 'reload schema';`;
               : `<p style="font-size:0.76rem; margin-top:6px; opacity:0.82;">Sem desconto automático na sacola (valor cheio).</p>`)
           : "";
         condBox.className = `condition-detail-card ${cond.cssClass}`;
-        condBox.innerHTML = `<div style="display:flex;align-items:center;gap:7px;font-weight:800;font-size:0.84rem;margin-bottom:3px;"><span class="condition-dot"></span><span>Estado: ${escapeHtml(cond.label)}</span></div><p style="font-size:0.8rem;opacity:0.92;">${escapeHtml(cond.description)}</p>${discNoteHtml}`;
+        const qtyLineHtml = prod.quantity ? `<p style="font-size:0.79rem; margin-top:5px; font-weight:700; color:var(--text);">📦 Quantidade disponível: ${prod.quantity}</p>` : "";
+        condBox.innerHTML = `<div style="display:flex;align-items:center;gap:7px;font-weight:800;font-size:0.84rem;margin-bottom:3px;"><span class="condition-dot"></span><span>Estado: ${escapeHtml(cond.label)}</span></div><p style="font-size:0.8rem;opacity:0.92;">${escapeHtml(cond.description)}</p>${qtyLineHtml}${discNoteHtml}`;
         condBox.classList.remove("hidden");
       } else if (prod.section === "produtos_novos") {
         condBox.className = "condition-detail-card cond-excelente";
@@ -6680,10 +8138,25 @@ notify pgrst, 'reload schema';`;
 
       const pixBox = document.getElementById("details-pix-box");
       if (prod.section === "doacoes" && prod.donationType === "caixinha") {
+        const st = getCampaignStats(prod.id, prod.goalAmount);
+        const supportersHtml = st.list.length
+          ? `<div style="margin-top:12px; padding-top:8px; border-top:1px solid #a7f3d0;"><strong style="font-size:0.79rem; color:#065f46;">Últimas contribuições confirmadas</strong>` +
+            st.list.slice(0, 8).map(c => `
+              <div class="vakinha-supporter-row">
+                <div><strong>${escapeHtml(c.donor_name)}</strong> <span style="font-size:0.71rem; color:var(--text-soft);">• ${escapeHtml(formatDatePtBr(c.created_at))}</span>${c.message ? `<p style="font-size:0.77rem; color:var(--text-muted); margin-top:2px;">“${escapeHtml(c.message)}”</p>` : ""}</div>
+                <strong style="color:#15803d; white-space:nowrap;">${formatBRL(c.amount)}</strong>
+              </div>`).join("") + `</div>`
+          : "";
         pixBox.innerHTML = `
-          <strong style="font-size:0.84rem; color:#065f46;">💛 Apoio direto ao responsável (sem intermediação)</strong>
-          ${prod.pixKey ? `<p style="font-size:0.82rem; margin:6px 0;"><strong>Chave Pix:</strong> ${escapeHtml(prod.pixKey)}</p><button type="button" class="btn-admin btn-admin-success" onclick="copyPixKey('${escapeHtml(prod.pixKey)}')">📋 Copiar chave Pix</button>` : ""}
-          ${prod.campaignUrl ? `<a href="${escapeHtml(prod.campaignUrl)}" target="_blank" rel="noopener noreferrer" class="btn-admin btn-admin-sky" style="text-decoration:none; margin-left:6px;">🔗 Abrir vaquinha</a>` : ""}`;
+          ${renderVakinhaProgressHtml(prod)}
+          <strong style="font-size:0.83rem; color:#065f46;">💛 Apoio direto via Pix (sem intermediação do portal)</strong>
+          ${prod.pixKey ? `<p style="font-size:0.82rem; margin:6px 0;"><strong>Chave Pix:</strong> ${escapeHtml(prod.pixKey)}</p>` : ""}
+          <div style="display:flex; gap:7px; flex-wrap:wrap; margin-top:6px;">
+            ${prod.pixKey ? `<button type="button" class="btn-admin btn-admin-primary" onclick="copyPixKey('${escapeHtml(prod.pixKey)}')">📋 Copiar chave Pix</button>` : ""}
+            ${prod.status !== "vendido" ? `<button type="button" class="btn-admin btn-admin-success" onclick="openDonationReceiptModal('${escapeHtml(prod.id)}')">🧾 Já fiz o Pix — Enviar comprovante</button>` : ""}
+            ${prod.campaignUrl ? `<a href="${escapeHtml(prod.campaignUrl)}" target="_blank" rel="noopener noreferrer" class="btn-admin btn-admin-sky" style="text-decoration:none;">🔗 Abrir vaquinha</a>` : ""}
+          </div>
+          ${supportersHtml}`;
         pixBox.classList.remove("hidden");
       } else pixBox.classList.add("hidden");
 
@@ -6702,7 +8175,11 @@ notify pgrst, 'reload schema';`;
       }
 
       const actWrap = document.getElementById("details-actions-wrap");
-      if (prod.status === "vendido") actWrap.innerHTML = `<span class="btn-wa disabled" style="width:auto; padding:11px 18px;">Indisponível</span>`;
+      if (prod.section === "doacoes" && prod.donationType === "caixinha") {
+        actWrap.innerHTML = prod.status === "vendido"
+          ? `<span class="btn-wa disabled" style="width:auto; padding:11px 18px;">Campanha encerrada</span>`
+          : `${prod.pixKey ? `<button type="button" class="btn-pix" style="width:auto; padding:10px 15px;" onclick="copyPixKey('${escapeHtml(prod.pixKey)}')">📋 Copiar Pix</button>` : ""}<button type="button" class="btn-wa" style="width:auto; padding:10px 18px;" onclick="openDonationReceiptModal('${escapeHtml(prod.id)}')">🧾 Enviar comprovante Pix</button>`;
+      } else if (prod.status === "vendido") actWrap.innerHTML = `<span class="btn-wa disabled" style="width:auto; padding:11px 18px;">Indisponível</span>`;
       else if (!waUrl) actWrap.innerHTML = `<span class="btn-wa disabled" style="width:auto; padding:11px 18px;">Sem WhatsApp</span>`;
       else if (prod.status === "reservado") actWrap.innerHTML = `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-waitlist" style="width:auto; padding:11px 18px;">⏳ Fila de espera c/ ${escapeHtml(firstName)}</a>`;
       else if (CART_SECTIONS.has(prod.section)) {
@@ -6772,6 +8249,16 @@ notify pgrst, 'reload schema';`;
     function renderDetailsGallery(prod) {
       const wrap = document.getElementById("details-image-wrap");
       const photos = prod.photos || [];
+      const qtyBubble = document.getElementById("details-qty-bubble");
+      if (qtyBubble) {
+        if (prod.section === "desapego" && prod.quantity) {
+          qtyBubble.textContent = prod.quantity;
+          qtyBubble.title = `Quantidade disponível: ${prod.quantity}`;
+          qtyBubble.classList.remove("hidden");
+        } else {
+          qtyBubble.classList.add("hidden");
+        }
+      }
       if (!photos.length) {
         wrap.innerHTML = getCategoryPlaceholder(prod);
         ["details-prev", "details-next", "details-counter", "details-thumbs"].forEach(id => document.getElementById(id).classList.add("hidden"));
@@ -7635,7 +9122,15 @@ notify pgrst, 'reload schema';`;
       }
       if (dbField === "discount_percent") val = Math.min(95, Math.max(0, Math.round(parseFloat(value) || 0)));
       if (dbField === "status") val = normalizeStatus(value);
-      if (dbField === "price_label") { const rawLbl = String(value || "").trim(); val = isCartDiscountToken(rawLbl) ? rawLbl.toLowerCase() : rawLbl; }
+      if (dbField === "price_label") {
+        const rawLbl = String(value || "").trim().toLowerCase();
+        const curProd = products.find(p => p.id === id);
+        if (curProd && curProd.section === "desapego" && (rawLbl === CART_DISC_ON_TOKEN || rawLbl === CART_DISC_OFF_TOKEN)) {
+          val = encodeDesapegoMeta(rawLbl === CART_DISC_ON_TOKEN, curProd.quantity);
+        } else {
+          val = String(value || "").trim();
+        }
+      }
       const { error } = await sb.from("listings").update({ [dbField]: val }).eq("id", id);
       if (error) {
         const msg = isNumericOverflowError(error)
@@ -7714,6 +9209,24 @@ notify pgrst, 'reload schema';`;
         }
       }
       if (persLocWrap) persLocWrap.classList.toggle("hidden", showProLoc);
+
+      const authAlert = document.getElementById("form-pro-approval-alert");
+      const saveBtn = document.getElementById("save-listing-btn");
+      const isEditingId = Boolean((document.getElementById("edit-listing-id") || {}).value);
+      const needsAuth = !isUserAdmin() && requiresProAdminApproval(currentUser, sec);
+      if (authAlert) {
+        if (needsAuth) {
+          const secMeta = SECTION_META[sec] || SECTION_META.desapego;
+          authAlert.innerHTML = `🔐 <strong>Autorização obrigatória do Administrador:</strong> como seu perfil é <strong>Profissional</strong>, este anúncio em <strong>${escapeHtml(secMeta.label)}</strong> entrará como <strong>Pendente</strong> e só ficará visível após aprovação do Admin. Depois de enviar, você poderá avisar o Admin pelo WhatsApp em <em>Meus Anúncios</em>.`;
+          authAlert.classList.remove("hidden");
+        } else {
+          authAlert.classList.add("hidden");
+          authAlert.innerHTML = "";
+        }
+      }
+      if (saveBtn && !saveBtn.disabled) {
+        saveBtn.textContent = needsAuth ? "🔐 Enviar p/ autorização do Admin" : (isEditingId ? "Salvar alterações" : "Salvar anúncio");
+      }
     }
 
     function openProductModal(id = null, focusPhotos = false, forceAdmin = false) {
@@ -7730,11 +9243,14 @@ notify pgrst, 'reload schema';`;
           const meta = SECTION_META[opt.value];
           if (!meta) return;
           const allowOpt = adminCtx || canUserPublishInSection(currentUser, opt.value) || (editProdObj && editProdObj.section === opt.value);
+          const needsProAuthOpt = !adminCtx && requiresProAdminApproval(currentUser, opt.value);
           opt.disabled = !allowOpt;
           const reqLabel = meta.allowedTypes.includes("professional") && !meta.allowedTypes.includes("personal")
             ? " (apenas Profissional)"
             : " (apenas Pessoal)";
-          opt.textContent = allowOpt ? `${meta.emoji} ${meta.label}` : `${meta.emoji} ${meta.label}${reqLabel}`;
+          opt.textContent = !allowOpt
+            ? `${meta.emoji} ${meta.label}${reqLabel}`
+            : (needsProAuthOpt ? `${meta.emoji} ${meta.label} (requer autorização do Admin)` : `${meta.emoji} ${meta.label}`);
         });
       }
 
@@ -7744,7 +9260,7 @@ notify pgrst, 'reload schema';`;
           hintEl.innerHTML = `<span>Perfil <strong>Pessoal</strong>: publica em <strong>Desapego</strong> e <strong>Doações</strong>. Para vender Produtos Novos, Serviços ou Alimentos, crie uma conta <strong>Profissional</strong> com outro e-mail.</span>`;
           hintEl.classList.remove("hidden");
         } else if (!adminCtx && userType === "professional") {
-          hintEl.innerHTML = `<span>Perfil <strong>Profissional</strong>: publica em <strong>Produtos Novos</strong>, <strong>Serviços</strong>, <strong>Alimentos</strong> e <strong>Doações</strong>. Para desapegos usados, use uma conta <strong>Pessoal</strong> com outro e-mail.</span>`;
+          hintEl.innerHTML = `<span>Perfil <strong>Profissional</strong>: publica em <strong>Produtos Novos</strong>, <strong>Serviços</strong> e <strong>Alimentos</strong>. Para anunciar em <strong>Desapego</strong> ou <strong>Doações</strong>, é necessária <strong>autorização prévia do Administrador</strong>.</span>`;
           hintEl.classList.remove("hidden");
         } else {
           hintEl.classList.add("hidden");
@@ -7777,6 +9293,7 @@ notify pgrst, 'reload schema';`;
         document.getElementById("edit-discount").value = "0";
         document.getElementById("edit-status").value = "disponivel";
         document.getElementById("edit-condition").value = "bom";
+        document.getElementById("edit-quantity").value = "";
         selectAllowCartDiscount("0");
         document.getElementById("edit-donation-type").value = "item";
         document.getElementById("edit-goal").value = "";
@@ -7806,6 +9323,7 @@ notify pgrst, 'reload schema';`;
         document.getElementById("edit-discount").value = prod.discountPercent || 0;
         document.getElementById("edit-status").value = prod.status;
         document.getElementById("edit-condition").value = prod.conservacao;
+        document.getElementById("edit-quantity").value = prod.quantity ? String(prod.quantity) : "";
         document.getElementById("edit-donation-type").value = prod.donationType || "item";
         document.getElementById("edit-goal").value = prod.goalAmount > 0 ? formatBRLNumber(prod.goalAmount) : "";
         document.getElementById("edit-pix-key").value = prod.pixKey || "";
@@ -7938,7 +9456,9 @@ notify pgrst, 'reload schema';`;
           price: parsedPrice,
           price_label: (() => {
             if (sec === "desapego") {
-              return document.getElementById("edit-allow-cart-discount").value === "1" ? CART_DISC_ON_TOKEN : CART_DISC_OFF_TOKEN;
+              const allow = document.getElementById("edit-allow-cart-discount").value === "1";
+              const qtyVal = (document.getElementById("edit-quantity") || {}).value;
+              return encodeDesapegoMeta(allow, qtyVal);
             }
             if (sec === "servicos" || sec === "alimentos") {
               const rawLbl = document.getElementById("edit-price-label").value.trim();
@@ -7974,20 +9494,43 @@ notify pgrst, 'reload schema';`;
           photos: uploadedUrls
         };
 
+        const needsProAuth = !isUserAdmin() && requiresProAdminApproval(currentUser, sec);
         if (isUserAdmin()) {
           payload.approval_status = document.getElementById("edit-approval").value;
+        } else if (needsProAuth) {
+          payload.approval_status = "pendente";
+          payload.rejection_reason = "";
         }
 
         if (editId) {
           const { error } = await sb.from("listings").update(payload).eq("id", editId);
           if (error) throw error;
-          showToast(isUserAdmin() ? "Anúncio atualizado!" : "Anúncio atualizado (sujeito à regra de aprovação).", "success");
+          showToast(
+            isUserAdmin()
+              ? "Anúncio atualizado!"
+              : (needsProAuth
+                  ? "🔐 Atualizado e enviado para autorização do Admin!"
+                  : "Anúncio atualizado (sujeito à regra de aprovação)."),
+            "success"
+          );
         } else {
           payload.owner_id = currentUser.id;
-          const { error } = await sb.from("listings").insert(payload);
+          const { data: inserted, error } = await sb.from("listings").insert(payload).select("id, approval_status").maybeSingle();
           if (error) throw error;
-          const autoPub = isUserAdmin() || storeConfig.moderationMode === "post" || (storeConfig.moderationMode === "hybrid" && currentUser.verified);
-          showToast(autoPub ? "✅ Anúncio publicado na nuvem!" : "⏳ Anúncio enviado para aprovação do Admin!", "success");
+          if (needsProAuth) {
+            const stayedPending = !inserted || inserted.approval_status !== "aprovado";
+            showToast(
+              stayedPending
+                ? "🔐 Enviado! Aguardando autorização do Administrador (veja em Meus Anúncios)."
+                : "⚠️ Anúncio salvo, mas uma regra do Supabase publicou direto — avise o Admin.",
+              stayedPending ? "success" : "info"
+            );
+          } else {
+            const autoPub = inserted
+              ? inserted.approval_status === "aprovado"
+              : (isUserAdmin() || storeConfig.moderationMode === "post" || (storeConfig.moderationMode === "hybrid" && currentUser.verified));
+            showToast(autoPub ? "✅ Anúncio publicado na nuvem!" : "⏳ Anúncio enviado para aprovação do Admin!", "success");
+          }
         }
 
         closeProductModal();
@@ -8128,8 +9671,23 @@ notify pgrst, 'reload schema';`;
     // INICIALIZAÇÃO
     // =========================================================================
     window.addEventListener("DOMContentLoaded", async () => {
+      loadNotifState();
+      renderNotifBadge();
       applyBranding();
       renderBulkPromoScopeOptions();
+
+      const catTabsEl = document.getElementById("category-tabs");
+      if (catTabsEl) {
+        catTabsEl.addEventListener("scroll", updateCategoryScrollControls, { passive: true });
+        catTabsEl.addEventListener("wheel", e => {
+          if (categoriesExpanded) return;
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && catTabsEl.scrollWidth > catTabsEl.clientWidth + 4) {
+            e.preventDefault();
+            catTabsEl.scrollLeft += e.deltaY;
+          }
+        }, { passive: false });
+      }
+      window.addEventListener("resize", () => requestAnimationFrame(updateCategoryScrollControls));
 
       const hashRaw = window.location.hash ? window.location.hash.replace(/^#/, "") : "";
       const hashParams = new URLSearchParams(hashRaw);
@@ -8149,6 +9707,7 @@ notify pgrst, 'reload schema';`;
       authSession = data.session;
 
       await refreshFromCloud(false);
+      setupRealtimeNotifications();
       handleDeepLinkOnLoad();
 
       if (authErrCode || authErrDesc) {
