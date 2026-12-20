@@ -1,0 +1,7 @@
+[[edge_functions]]
+  path = "/"
+  function = "og-preview"
+
+[[edge_functions]]
+  path = "/index.html"
+  function = "og-preview"
