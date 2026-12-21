@@ -3504,6 +3504,13 @@ notify pgrst, 'reload schema';`;
       if (s === "vendido" || s === "indisponivel" || s === "esgotado" || s === "concluido" || s === "false") return "vendido";
       return "disponivel";
     }
+    function getSoldLabel(item, upper = false) {
+      const sec = item && item.section ? item.section : "desapego";
+      let label = "Vendido";
+      if (sec === "doacoes") label = (item && item.donationType === "caixinha") ? "Encerrado" : "Doado";
+      else if (sec === "servicos") label = "Indisponível";
+      return upper ? label.toUpperCase() : label;
+    }
     function normalizeConservacao(raw) {
       const s = String(raw || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
       if (s === "novo" || s.includes("lacrado")) return "novo";
@@ -3592,7 +3599,7 @@ notify pgrst, 'reload schema';`;
         const canCart = CART_SECTIONS.has(item.section) && item.status === "disponivel";
         const inCart = cartCodigos.includes(item.codigo);
         const statusChip = item.status === "vendido"
-          ? `<span class="badge-promo" style="background:#e11d48;">Indisponível</span>`
+          ? `<span class="badge-promo" style="background:#e11d48;">${escapeHtml(getSoldLabel(item))}</span>`
           : item.status === "reservado"
             ? `<span class="badge-reserved-top">Reservado</span>`
             : `<span class="verified-chip">Disponível</span>`;
@@ -6922,7 +6929,7 @@ notify pgrst, 'reload schema';`;
 
         let statusText = "● Disponível", statusClass = "status-disponivel";
         if (isReserved) { statusText = "⏳ Reservado"; statusClass = "status-reservado"; }
-        if (isSold) { statusText = product.section === "doacoes" ? "● Encerrado" : "● Indisponível"; statusClass = "status-vendido"; }
+        if (isSold) { statusText = `● ${getSoldLabel(product)}`; statusClass = "status-vendido"; }
 
         let priceBlock = "";
         let actionsHtml = "";
@@ -6936,7 +6943,7 @@ notify pgrst, 'reload schema';`;
               ${hasPromo ? `<span class="price-old">De ${formatBRL(product.price)}</span>` : ""}
               <span class="price-current ${hasPromo ? "has-promo" : ""}">${formatBRL(fp)}</span>
             </div>`;
-          if (isSold) actionsHtml = `<span class="btn-wa disabled">Indisponível</span>`;
+          if (isSold) actionsHtml = `<span class="btn-wa disabled">${escapeHtml(getSoldLabel(product))}</span>`;
           else if (!waUrl) actionsHtml = `<span class="btn-wa disabled">Sem WhatsApp cadastrado</span>`;
           else if (isReserved) actionsHtml = `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-waitlist">⏳ Fila de espera c/ ${escapeHtml(firstName)}</a>`;
           else actionsHtml = `
@@ -6977,7 +6984,7 @@ notify pgrst, 'reload schema';`;
                 </div>
               </div>
               ${product.section === "desapego" && product.quantity ? `<span class="qty-bubble" title="Quantidade disponível: ${product.quantity}">${product.quantity}</span>` : ""}
-              ${isSold ? `<div class="sold-overlay"><span class="sold-stamp">${product.section === "doacoes" ? "ENCERRADO" : "INDISPONÍVEL"}</span></div>` : ""}
+              ${isSold ? `<div class="sold-overlay"><span class="sold-stamp">${escapeHtml(getSoldLabel(product, true))}</span></div>` : ""}
             </div>
 
             <div class="card-body">
@@ -7056,7 +7063,7 @@ notify pgrst, 'reload schema';`;
                         <select onchange="updateInlineField('${product.id}', 'status', this.value)">
                           <option value="disponivel" ${product.status === "disponivel" ? "selected" : ""}>Disponível</option>
                           <option value="reservado" ${product.status === "reservado" ? "selected" : ""}>Reservado</option>
-                          <option value="vendido" ${product.status === "vendido" ? "selected" : ""}>Encerrado</option>
+                          <option value="vendido" ${product.status === "vendido" ? "selected" : ""}>Vendido / Encerrado</option>
                         </select>
                       </div>
                       <div class="edit-field"><label>Aprovação</label>
@@ -8076,7 +8083,7 @@ notify pgrst, 'reload schema';`;
       else promoBadge.classList.add("hidden");
 
       const stBadge = document.getElementById("details-status-badge");
-      if (prod.status === "vendido") { stBadge.textContent = "INDISPONÍVEL"; stBadge.style.background = "#ffe4e6"; stBadge.style.color = "#be123c"; stBadge.classList.remove("hidden"); }
+      if (prod.status === "vendido") { stBadge.textContent = getSoldLabel(prod, true); stBadge.style.background = "#ffe4e6"; stBadge.style.color = "#be123c"; stBadge.classList.remove("hidden"); }
       else if (prod.status === "reservado") { stBadge.textContent = "⏳ RESERVADO"; stBadge.style.background = "#fef3c7"; stBadge.style.color = "#b45309"; stBadge.classList.remove("hidden"); }
       else stBadge.classList.add("hidden");
 
@@ -8179,7 +8186,7 @@ notify pgrst, 'reload schema';`;
         actWrap.innerHTML = prod.status === "vendido"
           ? `<span class="btn-wa disabled" style="width:auto; padding:11px 18px;">Campanha encerrada</span>`
           : `${prod.pixKey ? `<button type="button" class="btn-pix" style="width:auto; padding:10px 15px;" onclick="copyPixKey('${escapeHtml(prod.pixKey)}')">📋 Copiar Pix</button>` : ""}<button type="button" class="btn-wa" style="width:auto; padding:10px 18px;" onclick="openDonationReceiptModal('${escapeHtml(prod.id)}')">🧾 Enviar comprovante Pix</button>`;
-      } else if (prod.status === "vendido") actWrap.innerHTML = `<span class="btn-wa disabled" style="width:auto; padding:11px 18px;">Indisponível</span>`;
+      } else if (prod.status === "vendido") actWrap.innerHTML = `<span class="btn-wa disabled" style="width:auto; padding:11px 18px;">${escapeHtml(getSoldLabel(prod))}</span>`;
       else if (!waUrl) actWrap.innerHTML = `<span class="btn-wa disabled" style="width:auto; padding:11px 18px;">Sem WhatsApp</span>`;
       else if (prod.status === "reservado") actWrap.innerHTML = `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="btn-waitlist" style="width:auto; padding:11px 18px;">⏳ Fila de espera c/ ${escapeHtml(firstName)}</a>`;
       else if (CART_SECTIONS.has(prod.section)) {
@@ -8220,7 +8227,7 @@ notify pgrst, 'reload schema';`;
                 <select onchange="updateInlineField('${prod.id}', 'status', this.value)">
                   <option value="disponivel" ${prod.status === "disponivel" ? "selected" : ""}>Disponível</option>
                   <option value="reservado" ${prod.status === "reservado" ? "selected" : ""}>Reservado</option>
-                  <option value="vendido" ${prod.status === "vendido" ? "selected" : ""}>Encerrado</option>
+                  <option value="vendido" ${prod.status === "vendido" ? "selected" : ""}>Vendido / Encerrado</option>
                 </select>
               </div>
               <div class="edit-field"><label>Aprovação</label>
